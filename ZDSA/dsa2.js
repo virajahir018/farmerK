@@ -119,6 +119,7 @@ function subArrPointer(nums) {
 // console.log(subArr([-2, 1]));
 
 function subArrKadane(nums) {
+    
     let current = nums[0];
     let max = nums[0];
 
@@ -243,4 +244,55 @@ function GroupAnagrams(strs) {
     return Array.from(map.values());
 
 }
-console.log(GroupAnagrams(["eat", "tea", "tan", "ate", "nat", "bat"]));
+// console.log(GroupAnagrams(["eat", "tea", "tan", "ate", "nat", "bat"]));
+
+function LongestConsecutiveSequence(nums) {
+
+    let set = new Set(nums);
+    let maxLength = 0;
+
+    for (const num of set) {
+
+        if (!set.has(num - 1)) {
+
+            let count = 1;
+            let current = num;
+
+            while (set.has(current + 1)) {
+                count++;
+                current++;
+            }
+
+            maxLength = Math.max(maxLength, count);
+        }
+    }
+    return maxLength;
+}
+// console.log(LongestConsecutiveSequence([100, 4, 200, 1, 3, 2]));
+// console.log(LongestConsecutiveSequence([0, 3, 7, 2, 5, 8, 4, 6, 0, 1]));
+// console.log(LongestConsecutiveSequence([1, 0, 1, 2]));
+
+function ValidAnagram(s, t) {
+
+    let sKey = s.split("").sort().join("");
+    let tKey = t.split("").sort().join("");
+
+    if (sKey === tKey) {
+        return true;
+    } else {
+        return false
+    }
+}
+// console.log(ValidAnagram("anagram", "nagaram"))
+
+function TopKFrequentElements(nums, k) {
+
+    let map = new Map();
+
+    for (const num of nums) {
+
+        map.set(num, (map.get(num) || 0) + 1);
+    }
+    return map
+}
+console.log(TopKFrequentElements([1, 1, 1, 2, 2, 3], 2))

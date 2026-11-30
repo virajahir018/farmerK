@@ -39,7 +39,6 @@ export default function ProductDetails() {
             console.log(error?.response?.data);
         }
 
-        console.log("Cart : ", id, quantity)
     }
 
     useEffect(() => {

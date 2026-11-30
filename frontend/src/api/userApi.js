@@ -120,3 +120,7 @@ export const getCart = async () => {
     const response = await API.get("/cart/all");
     return response;
 }
+export const removeCart = async (productId) => {
+    const response = await API.post(`/cart/delete/${productId}`);
+    return response;
+}

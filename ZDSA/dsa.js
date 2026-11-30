@@ -390,3 +390,24 @@ function subArr(arr, k) {
 
 }
 subArr([1, 4, 10, 2, 3, 23, 5, 20, 21], 4);
+
+function LongestConsecutiveSequence(nums) {
+    nums.sort((a, b) => a - b);
+
+    let count = 1
+    let maxLength = 1;
+
+    for (let i = 1; i < nums.length; i++) {
+
+        if (nums[i] === nums[i - 1] + 1) {
+            count++;
+        }
+
+        maxLength = Math.max(maxLength, count);
+
+    }
+    return maxLength;
+}
+// console.log(LongestConsecutiveSequence([100, 4, 200, 1, 3, 2]))
+// console.log(LongestConsecutiveSequence([0, 3, 7, 2, 5, 8, 4, 6, 0, 1]))
+// console.log(LongestConsecutiveSequence([1, 0, 1, 2]))

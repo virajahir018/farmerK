@@ -1,6 +1,7 @@
 
 import React, { useEffect, useState } from "react";
-import { getCart } from "../../api/userApi";
+import { getCart, removeCart } from "../../api/userApi";
+import { FaTrash } from "react-icons/fa";
 
 export default function Cart() {
     const [data, setData] = useState({
@@ -23,6 +24,15 @@ export default function Cart() {
             setLoading(false);
         }
     };
+
+    const updateCart = async (productId) => {
+
+        try {
+            const response = await removeCart(productId)
+        } catch (error) {
+            console.log(error?.response?.message);
+        }
+    }
 
     useEffect(() => {
         fetchData();
@@ -82,13 +92,21 @@ export default function Cart() {
                                         />
                                     </div>
 
+
                                     {/* Product Details */}
                                     <div className="flex flex-1 flex-col justify-between">
 
                                         <div>
-                                            <h2 className="text-xl font-bold text-gray-800">
-                                                {item.product.name}
-                                            </h2>
+                                            <div className="flex justify-between">
+
+                                                <h2 className="text-xl font-bold text-gray-800">
+                                                    {item.product.name}
+                                                </h2>
+
+                                                <button onClick={() => updateCart(item.product._id)} className="text-red-500 hover:text-red-700 transition">
+                                                    <FaTrash />
+                                                </button>
+                                            </div>
 
                                             <p className="mt-2 line-clamp-2 text-sm text-gray-500">
                                                 {item.product.description}
@@ -98,6 +116,7 @@ export default function Cart() {
                                                 Product Price :  ₹{item.product.price}
                                             </p>
                                         </div>
+
 
                                         <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
 
@@ -163,6 +182,6 @@ export default function Cart() {
 
             </div>
 
-        </div>
+        </div >
     );
 }
