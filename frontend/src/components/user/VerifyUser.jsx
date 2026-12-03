@@ -1,7 +1,7 @@
 import React, { useState } from 'react'
 import axios from 'axios';
 import { useNavigate } from "react-router-dom";
-import { userVerify } from '../../api/userApi';
+import { userVerify } from '../../util/api/userApi';
 
 export default function VerifyUser() {
 

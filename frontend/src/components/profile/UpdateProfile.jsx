@@ -1,6 +1,6 @@
 
 import React, { useState } from 'react'
-import { userProfile, userUpdate } from '../../api/userApi'
+import { userProfile, userUpdate } from '../../util/api/userApi'
 import axios from 'axios'
 
 export default function UpdateProfile() {

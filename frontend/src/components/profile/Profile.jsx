@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react'
 import { FaUserCircle } from 'react-icons/fa'
 import UpdateProfile from './UpdateProfile'
-import { userProfile } from '../../api/userApi'
+import { userProfile } from '../../util/api/userApi'
 import { useNavigate } from 'react-router-dom'
 
 export default function Profile() {

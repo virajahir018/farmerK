@@ -1,7 +1,7 @@
 import React from 'react'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom';
-import { userVerifyOTP } from '../../api/userApi';
+import { userVerifyOTP } from '../../util/api/userApi';
 
 export default function VerifyOTP() {
     const [otp, setOtp] = useState("");

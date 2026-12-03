@@ -1,6 +1,6 @@
 
 import React, { useEffect, useState } from "react";
-import { productSearch } from "../../api/userApi";
+import { productSearch } from "../../util/api/userApi";
 import { useNavigate } from "react-router-dom";
 
 export default function SearchProduct({ search }) {

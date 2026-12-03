@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { addToCart, productId } from "../../api/userApi";
+import { addToCart, productId } from "../../util/api/userApi";
 
 export default function ProductDetails() {
     const { id } = useParams();

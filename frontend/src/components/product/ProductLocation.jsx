@@ -1,5 +1,5 @@
 import React from 'react'
-import { productLocation } from '../../api/userApi'
+import { productLocation } from '../../util/api/userApi'
 import { useState } from 'react';
 import { useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';

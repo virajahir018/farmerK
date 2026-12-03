@@ -1,6 +1,6 @@
 import React from 'react'
 import { useState } from 'react'
-import { productPagi } from '../../api/userApi';
+import { productPagi } from '../../util/api/userApi';
 import { useEffect } from 'react';
 import { useNavigate } from "react-router-dom";
 

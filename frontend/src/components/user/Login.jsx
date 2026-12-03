@@ -1,7 +1,7 @@
 import React from 'react'
 import { useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { userLogin } from '../../api/userApi';
+import { userLogin } from '../../util/api/userApi';
 
 export default function Login({ setIsLogin }) {
 

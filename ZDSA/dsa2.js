@@ -119,7 +119,7 @@ function subArrPointer(nums) {
 // console.log(subArr([-2, 1]));
 
 function subArrKadane(nums) {
-    
+
     let current = nums[0];
     let max = nums[0];
 
@@ -290,9 +290,108 @@ function TopKFrequentElements(nums, k) {
     let map = new Map();
 
     for (const num of nums) {
-
         map.set(num, (map.get(num) || 0) + 1);
     }
-    return map
+    console.log(map)
+
+    let newMap = Array.from(map).sort((a, b) => b[1] - a[1]);
+
+    let arr = [];
+
+    for (let i = 0; i < k; i++) {
+        arr.push(newMap[i][0])
+    }
+
+    return arr;
 }
-console.log(TopKFrequentElements([1, 1, 1, 2, 2, 3], 2))
+// console.log(TopKFrequentElements([1, 1, 1, 2, 2, 3], 2))
+// console.log(TopKFrequentElements([1, 1, 2, 1, 2, 3, 3, 1, 3, 2], 2))
+
+function Frequency(nums, k) {
+
+    let map = new Map();
+
+    for (const num of nums) {
+        map.set(num, (map.get(num) || 0) + 1);
+    }
+
+    let bucket = [];
+
+    for (let i = 0; i <= nums.length; i++) {
+        bucket[i] = [];
+    }
+
+    for (const [n, f] of map) {
+        bucket[f].push(n)
+    }
+    let arr = [];
+    for (let i = bucket.length - 1; i >= 0; i--) {
+        for (const num of bucket[i]) {
+            arr.push(num);
+
+            if (arr.length === k) {
+                return arr;
+            }
+        }
+    }
+
+    return arr;
+}
+// console.log(Frequency([4, 4, 4, 5, 5, 6, 6, 6, 6], 2));
+
+function SubarraySumEqualsK(nums, k) {
+
+    let count = 0;
+    let sum = 0;
+
+    let map = new Map();
+    map.set(0, 1);
+
+    for (const num of nums) {
+
+        sum += num;
+
+        let remain = sum - k
+
+        if (map.has(remain)) {
+
+            count += map.get(remain)
+        }
+
+        map.set(sum, (map.get(sum) || 0) + 1);
+    }
+    return count;
+}
+// console.log(SubarraySumEqualsK([1, -1, 0], 0));
+// console.log(SubarraySumEqualsK([1, 2, 1, 2, 1], 3));
+// console.log(SubarraySumEqualsK([1, 1, 1], 2)); 
+// console.log(SubarraySumEqualsK([1, 2, 3], 3));
+// console.log(SubarraySumEqualsK([1], 0));
+// console.log(SubarraySumEqualsK([-1, -1, 1], 0));
+
+function ContiguousArray(nums) {
+    let sum = 0;
+    let max = 0;
+    let map = new Map();
+
+    map.set(0, -1);
+
+    for (let i = 0; i < nums.length; i++) {
+
+        if (nums[i] === 1) {
+            sum++;
+        } else {
+            sum--;
+        }
+
+        if (map.has(sum)) {
+            let length = i - (map.get(sum));
+            max = Math.max(max, length);
+        } else {
+            map.set(sum, i);
+        }
+    }
+    return max;
+}
+console.log(ContiguousArray([0, 1]))
+console.log(ContiguousArray([0, 1, 1, 1, 1, 1, 0, 0, 0]))

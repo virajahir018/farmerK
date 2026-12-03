@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { productAdd } from "../../api/userApi";
+import { productAdd } from "../../util/api/userApi";
 
 export default function ProductAdd() {
   const [data, setData] = useState({

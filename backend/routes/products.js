@@ -128,7 +128,12 @@ productsRouters.get("/all", async (req, res) => {
             .populate("user", "name")
             .sort({ createdAt: -1 });
 
-        return res.status(200).json(products);
+        return res.status(200).json({
+            message: "Products fetch successful",
+            total: products.length,
+            products
+        });
+
     } catch (error) {
         console.error("Fetch products error:", error);
 
@@ -141,7 +146,7 @@ productsRouters.get("/all", async (req, res) => {
 productsRouters.get("/get_page", async (req, res) => {
     try {
         const page = Math.max(1, parseInt(req.query.page, 10));
-        const limit = Math.max(1, parseInt(4, 10));
+        const limit = 4;
 
         const skip = (page - 1) * limit;
 
@@ -151,7 +156,9 @@ productsRouters.get("/get_page", async (req, res) => {
             .skip(skip)
             .limit(limit);
 
-        const totalProduct = await Products.countDocuments();
+        const totalProduct = await Products.countDocuments({
+            availability: true
+        });
 
         const totalPages = Math.ceil(totalProduct / limit);
 
@@ -161,11 +168,12 @@ productsRouters.get("/get_page", async (req, res) => {
             products
         })
     } catch (error) {
-        res.json({
-            message: error.message
-        })
+        console.log(error.message);
+        return res.status(500).json({
+            message: "Unable to fetch products",
+        });
     }
-})
+});
 
 productsRouters.get("/:id", async (req, res) => {
     try {

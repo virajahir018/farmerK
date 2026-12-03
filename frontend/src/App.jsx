@@ -2,7 +2,7 @@ import React, { useEffect } from 'react'
 import Navbar from './components/Navbar'
 import AppRoutes from './routes/AppRoutes'
 import { useState } from 'react'
-import { userProfile } from './api/userApi';
+import { userProfile } from './util/api/userApi';
 
 export default function App() {
 
@@ -34,9 +34,9 @@ export default function App() {
   }, [])
 
   return (
-    <div className="min-h-screen bg-slate-50 md:flex">
+    <div className="min-h-screen bg-slate-50">
       <Navbar isLogin={isLogin} />
-      <div className="min-w-0 flex-1">
+      <div className="mx-auto min-w-0 w-full flex-1 md:w-[80%]">
         <AppRoutes setIsLogin={setIsLogin} />
       </div>
     </div>

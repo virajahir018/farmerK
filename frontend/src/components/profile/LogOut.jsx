@@ -1,6 +1,6 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { FaSignOutAlt } from 'react-icons/fa';
-import { userLogout } from '../../api/userApi';
+import { userLogout } from '../../util/api/userApi';
 
 export default function LogOut({ setIsLogin }) {
 

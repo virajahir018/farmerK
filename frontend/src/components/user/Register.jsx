@@ -1,7 +1,7 @@
 import React from 'react'
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom';
-import { userRegister } from '../../api/userApi';
+import { userRegister } from '../../util/api/userApi';
 
 export default function Register() {
     const [name, setName] = useState();
