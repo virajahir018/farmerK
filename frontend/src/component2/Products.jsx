@@ -1,0 +1,172 @@
+import React, { useEffect } from "react";
+
+import { useDispatch, useSelector } from "react-redux";
+import { fetchProducts, setPage } from "../redux/ProductSlice";
+
+export default function Products() {
+
+    const dispatch = useDispatch();
+
+    const {
+        products,
+        page,
+        totalPages,
+        totalProduct,
+        loading,
+        error
+    } = useSelector((state) => state.productsData);
+
+    useEffect(() => {
+
+        const request = dispatch(fetchProducts(page));
+
+        return () => {
+            request.abort();
+        };
+
+    }, [dispatch, page]);
+
+
+    const handleNext = () => {
+
+        if (page < totalPages) {
+            dispatch(setPage(page + 1));
+        }
+
+    };
+
+
+    const handlePrevious = () => {
+
+        if (page > 1) {
+            dispatch(setPage(page - 1));
+        }
+
+    };
+
+
+    return (
+
+        <div className="min-h-screen bg-gray-50 px-4 py-8 sm:px-6 lg:px-10">
+
+            <div className="max-w-7xl mx-auto mb-8">
+                <h1 className="text-3xl md:text-4xl font-extrabold text-green-900">
+                    FarmerK Products
+                </h1>
+                <p className="text-gray-500 mt-2">
+                    Explore fresh products directly from our farmers.
+                </p>
+            </div>
+
+            <div className="max-w-7xl mx-auto">
+
+                {loading && (
+                    <p className="text-center py-10 text-green-700 font-semibold">
+                        Loading products...
+                    </p>
+                )}
+
+                {error && (
+                    <p className="bg-red-50 text-red-600 border border-red-200 rounded-lg p-4 mb-5">
+                        {error}
+                    </p>
+                )}
+
+                {!loading && !error && (
+                    <>
+                        {products.length > 0 ? (
+                            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+
+                                {products.map((item) => (
+                                    <div
+                                        key={item._id}
+                                        className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
+                                    >
+
+                                        {/* Product Image */}
+                                        <div className="h-48 bg-green-50 overflow-hidden">
+                                            {item.images?.[0]?.image ? (
+                                                <img
+                                                    src={item.images[0].image}
+                                                    alt={item.name}
+                                                    className="w-full h-full object-cover hover:scale-105 transition duration-300"
+                                                />
+                                            ) : (
+                                                <div className="h-full flex items-center justify-center text-green-700">
+                                                    No Image Available
+                                                </div>
+                                            )}
+                                        </div>
+
+                                        {/* Product Details */}
+                                        <div className="p-5">
+
+                                            <h2 className="text-xl font-bold text-gray-800 mb-2">
+                                                {item.name}
+                                            </h2>
+
+                                            <p className="text-2xl font-extrabold text-green-700 mb-3">
+                                                ₹{item.price}
+                                            </p>
+
+                                            <p className="text-sm text-gray-500 border-t pt-3">
+                                                Farmer:
+                                                <span className="font-semibold text-gray-700 ml-1">
+                                                    {item.user?.name || "Unknown"}
+                                                </span>
+                                            </p>
+
+                                            <span className="inline-block mt-4 bg-green-100 text-green-800 text-xs font-semibold px-3 py-1 rounded-full">
+                                                Fresh Product
+                                            </span>
+
+                                        </div>
+                                    </div>
+                                ))}
+
+                            </div>
+                        ) : (
+                            <div className="bg-white rounded-xl p-10 text-center shadow-sm">
+                                <p className="text-gray-500 text-lg">
+                                    No products found.
+                                </p>
+                            </div>
+                        )}
+                    </>
+                )}
+
+                {/* Pagination */}
+                <div className="flex flex-wrap items-center justify-center gap-4 mt-10">
+
+                    <button
+                        onClick={handlePrevious}
+                        disabled={page <= 1 || loading}
+                        className="px-5 py-2.5 rounded-lg bg-green-800 text-white font-semibold hover:bg-green-900 transition disabled:bg-gray-300 disabled:cursor-not-allowed"
+                    >
+                        ← Previous
+                    </button>
+
+                    <span className="text-gray-700 font-semibold">
+                        Page <span className="text-green-800">{page}</span> of {totalPages}
+                    </span>
+
+                    <button
+                        onClick={handleNext}
+                        disabled={page >= totalPages || loading}
+                        className="px-5 py-2.5 rounded-lg bg-green-800 text-white font-semibold hover:bg-green-900 transition disabled:bg-gray-300 disabled:cursor-not-allowed"
+                    >
+                        Next →
+                    </button>
+
+                </div>
+
+                {/* Total Products */}
+                <p className="text-center mt-5 text-sm text-gray-500">
+                    Total Products: <span className="font-bold text-green-800">{totalProduct}</span>
+                </p>
+
+            </div>
+        </div>
+
+    );
+}

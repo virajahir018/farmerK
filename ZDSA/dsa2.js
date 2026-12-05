@@ -393,5 +393,40 @@ function ContiguousArray(nums) {
     }
     return max;
 }
-console.log(ContiguousArray([0, 1]))
-console.log(ContiguousArray([0, 1, 1, 1, 1, 1, 0, 0, 0]))
+// console.log(ContiguousArray([0, 1]))
+// console.log(ContiguousArray([0, 1, 1, 1, 1, 1, 0, 0, 0]))
+
+function ContinuousSubarraySum(nums, k) {
+    let left = 0;
+    let right = left + 1;
+
+    let set = new Set(nums)
+
+    let isTrue = false;
+
+    let totalSum = nums[left];
+
+    while (right < nums.length) {
+        let sum = nums[left] + nums[right];
+        totalSum += nums[right];
+
+        if (sum === k) {
+            isTrue = true
+            left++;
+            right = left + 1
+        } else {
+            left++;
+            right = left + 1
+        }
+    }
+
+    let f = totalSum / k
+
+    if (set.has(f)) {
+        isTrue = true;
+    }
+    
+    return isTrue;
+}
+console.log(ContinuousSubarraySum([23, 2, 4, 6, 7], 6));
+console.log(ContinuousSubarraySum([23, 2, 6, 4, 7], 6));

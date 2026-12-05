@@ -122,7 +122,7 @@ productsRouters.post("/add", Auth, Role, upload.array("images"), async (req, res
     }
 })
 
-productsRouters.get("/all", async (req, res) => {
+productsRouters.get("/all_", async (req, res) => {
     try {
         const products = await Products.find({ availability: true })
             .populate("user", "name")
@@ -143,7 +143,7 @@ productsRouters.get("/all", async (req, res) => {
     }
 });
 
-productsRouters.get("/get_page", async (req, res) => {
+productsRouters.get("/all", async (req, res) => {
     try {
         const page = Math.max(1, parseInt(req.query.page, 10));
         const limit = 4;

@@ -1,5 +1,6 @@
 const express = require("express");
 const bcrypt = require("bcrypt");
+const rateLimit = require("express-rate-limit")
 
 const User = require("../models/User");
 const crypto = require("crypto");
@@ -7,6 +8,16 @@ const Transporter = require("../utils/sendMail");
 const Auth = require("../middleware/Auth");
 
 const userRouters = express.Router();
+
+const loginLimiter = rateLimit({
+    windowMs: 15 * 60 * 1000, // 15 minutes
+    max: 10,                  // ek IP se 15 min me max 10 attempts
+    standardHeaders: true, // RateLimit-Remaining: 95
+    legacyHeaders: false,  // RateLimit-Reset: 600
+    message: {
+        message: "Too many login attempts, please try again after 15 minutes"
+    }
+});
 
 userRouters.post("/verify-user", async (req, res) => {
     try {
@@ -128,14 +139,12 @@ userRouters.post("/register", async (req, res) => {
     }
 });
 
-userRouters.post("/login", async (req, res) => {
+userRouters.post("/login", loginLimiter, async (req, res) => {
     try {
         const { email, password } = req.body;
 
-        if (!email || !password) {
-            return res.status(400).json({
-                message: "All fields are required"
-            });
+        if (typeof email !== "string" || typeof password !== "string") {
+            return res.status(400).json({ message: "Invalid input" });
         }
 
         const user = await User.findOne({ email });
@@ -157,26 +166,41 @@ userRouters.post("/login", async (req, res) => {
             });
         }
 
-        req.session.userId = user._id;
-        req.session.userRole = user.role;
+        req.session.regenerate((err) => {
 
-        req.session.save((err) => {
             if (err) {
-                console.error("Session save error:", err);
+                console.error("Session regenerate error:", err);
 
                 return res.status(500).json({
-                    message: "Session save failed"
+                    message: "Unable to create session"
                 });
             }
 
-            return res.json({
-                message: "Login successfully",
+            req.session.userId = user._id.toString();
+            req.session.userRole = user.role;
+
+            req.session.save((err) => {
+
+                if (err) {
+                    console.error("Session save error:", err);
+
+                    return res.status(500).json({
+                        message: "Session save failed"
+                    });
+                }
+
+                return res.status(200).json({
+                    message: "Login successfully"
+                });
+
             });
+
         });
 
     } catch (error) {
+        console.error("Login error:", error);
         return res.status(500).json({
-            message: error.message,
+            message: "Unable to login"
         });
     }
 });
