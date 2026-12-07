@@ -2,35 +2,17 @@ import React from 'react'
 import Navbar from './Navbar';
 import AppRoutes from './routes/AppRoutes';
 import "./index.css";
+import { useDispatch } from 'react-redux';
+import { useEffect } from 'react';
+import { checkAuth } from './redux/UserSlice';
 
 export default function App() {
 
-  // const [isLogin, setIsLogin] = useState(false);
+  const dispatch = useDispatch();
 
-  // async function fetchdata() {
-
-  //   try {
-  //     const response = await userProfile();
-
-  //     if (response.data.message === 'User profile') {
-  //       setIsLogin(true);
-  //     }
-  //   } catch (error) {
-  //     console.log('Profile API error:', error.response?.status, error.response?.data);
-
-  //     if (error?.response?.status === 401) {
-  //       setIsLogin(false);
-  //     }
-  //   }
-
-  // }
-
-
-  // useEffect(() => {
-
-  //   fetchdata()
-
-  // }, [])
+  useEffect(() => {
+    dispatch(checkAuth());
+  }, [dispatch]);
 
   return (
     <div>

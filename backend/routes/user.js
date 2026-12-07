@@ -139,7 +139,7 @@ userRouters.post("/register", async (req, res) => {
     }
 });
 
-userRouters.post("/login", loginLimiter, async (req, res) => {
+userRouters.post("/login",  async (req, res) => {
     try {
         const { email, password } = req.body;
 
@@ -295,6 +295,7 @@ userRouters.get("/profile", Auth, async (req, res) => {
         message: "User profile",
         user
     })
+    
 })
 
 userRouters.post("/logout", Auth, (req, res) => {

@@ -397,36 +397,31 @@ function ContiguousArray(nums) {
 // console.log(ContiguousArray([0, 1, 1, 1, 1, 1, 0, 0, 0]))
 
 function ContinuousSubarraySum(nums, k) {
-    let left = 0;
-    let right = left + 1;
 
-    let set = new Set(nums)
+    let sum = 0;
+    let map = new Map();
 
-    let isTrue = false;
+    map.set(0, -1);
 
-    let totalSum = nums[left];
+    for (let i = 0; i < nums.length; i++) {
 
-    while (right < nums.length) {
-        let sum = nums[left] + nums[right];
-        totalSum += nums[right];
+        sum += nums[i];
 
-        if (sum === k) {
-            isTrue = true
-            left++;
-            right = left + 1
+        let remainder = sum % k;
+
+        if (map.has(remainder)) {
+
+            if (i - map.get(remainder) >= 2) {
+                return true
+            }
         } else {
-            left++;
-            right = left + 1
+            map.set(remainder, i);
         }
     }
-
-    let f = totalSum / k
-
-    if (set.has(f)) {
-        isTrue = true;
-    }
-    
-    return isTrue;
+    return false;
 }
-console.log(ContinuousSubarraySum([23, 2, 4, 6, 7], 6));
-console.log(ContinuousSubarraySum([23, 2, 6, 4, 7], 6));
+// console.log(ContinuousSubarraySum([2, 4, 3], 6));
+// console.log(ContinuousSubarraySum([7, 23, 1, 6, 7], 6));
+// console.log(ContinuousSubarraySum([23, 2, 6, 4, 7], 13));
+// console.log(ContinuousSubarraySum([7, 2, 4, 6, 6], 7));
+// console.log(ContinuousSubarraySum([1, 3, 6, 0, 9, 6, 9], 7));

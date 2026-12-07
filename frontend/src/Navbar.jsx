@@ -8,7 +8,9 @@ export default function Navbar() {
       <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
 
         <div className="text-white text-2xl font-bold">
-          FarmK
+          <Link to="/">
+            FarmK
+          </Link>
         </div>
 
         <ul className="flex items-center gap-6 text-white">
@@ -34,10 +36,10 @@ export default function Navbar() {
 
           <li>
             <Link
-              to="#"
+              to="/login"
               className=" font-semibold hover:text-green-400 transition duration-200"
             >
-              <FaUserAlt/>
+              <FaUserAlt />
             </Link>
           </li>
 

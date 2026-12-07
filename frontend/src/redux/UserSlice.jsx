@@ -12,7 +12,7 @@ export const loginUser = createAsyncThunk(
                 email,
                 password
             });
-
+            console.log(response.data)
             return response.data;
 
         } catch (error) {
@@ -31,6 +31,9 @@ export const checkAuth = createAsyncThunk(
     async (_, thunkAPI) => {
         try {
             const response = await API.get("/user/profile");
+
+            console.log(response.data);
+
             return response.data;
 
         } catch (error) {
@@ -44,6 +47,8 @@ export const checkAuth = createAsyncThunk(
 
 // INITIAL STATE
 const initialState = {
+    email: null,
+    password: null,
     user: null,
     isAuthenticated: false,
     loading: false,
@@ -62,6 +67,11 @@ const authSlice = createSlice({
             state.isAuthenticated = false;
             state.error = null;
         }
+
+        // loginUser: (state, action) => {
+        //     state.email = action.payload
+        //     state.password = action.payload
+        // }
     },
 
     extraReducers: (builder) => {

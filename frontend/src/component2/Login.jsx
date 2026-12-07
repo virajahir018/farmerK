@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import { loginUser } from "../redux/AuthSlice";
+import { loginUser } from "../redux/UserSlice";
 
 export default function Login() {
 
@@ -22,7 +22,8 @@ export default function Login() {
         try {
             await dispatch(
                 loginUser({ email, password })
-            ).unwrap();
+            ).unwrap() ;//API successful ho toh actual payload return karta hai.
+                        // API fail ho toh error throw karta hai.
 
             navigate("/");
 
