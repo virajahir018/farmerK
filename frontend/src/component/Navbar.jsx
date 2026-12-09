@@ -1,8 +1,12 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { FaShoppingCart, FaUser, FaUserAlt } from "react-icons/fa";
+import { FaShoppingCart, FaUserAlt } from "react-icons/fa";
+import { useSelector } from 'react-redux';
 
 export default function Navbar() {
+
+  const { isLogin } = useSelector((state) => state.auth)
+
   return (
     <nav className="navbar w-full bg-green-900">
       <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
@@ -36,7 +40,7 @@ export default function Navbar() {
 
           <li>
             <Link
-              to="/login"
+              to={isLogin ? "/profile" : "login"}
               className=" font-semibold hover:text-green-400 transition duration-200"
             >
               <FaUserAlt />

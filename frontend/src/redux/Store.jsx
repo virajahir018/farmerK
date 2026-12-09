@@ -1,6 +1,6 @@
 import { configureStore } from "@reduxjs/toolkit";
 import productReducer from "./ProductSlice";
-import authReducer from "./UserSlice";
+import authReducer from "./AuthSlice.js";
 
 export const store = configureStore({
     reducer: {

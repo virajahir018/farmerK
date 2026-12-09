@@ -2,7 +2,7 @@
 import React, { useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
-import { loginUser } from "../redux/UserSlice";
+import { loginUser } from "../redux/AuthSlice.js.jsx";
 
 export default function Login() {
 
@@ -22,8 +22,8 @@ export default function Login() {
         try {
             await dispatch(
                 loginUser({ email, password })
-            ).unwrap() ;//API successful ho toh actual payload return karta hai.
-                        // API fail ho toh error throw karta hai.
+            ).unwrap();//API successful ho toh actual payload return karta hai.
+            // API fail ho toh error throw karta hai.
 
             navigate("/");
 
@@ -31,6 +31,10 @@ export default function Login() {
             console.log("Login failed:", error);
         }
     };
+
+    const handleRegister = () => {
+        navigate("/verify-user");
+    }
 
     return (
         <div className="min-h-screen flex items-center justify-center bg-gray-100 px-4">
@@ -84,7 +88,21 @@ export default function Login() {
                     {loading ? "Logging in..." : "Login"}
                 </button>
 
+                <div className="mt-5 text-center">
+                    <p className="text-gray-600 mb-2">
+                        If you're not registered yet, click here to
+                    </p>
+
+                    <button
+                        type="button"
+                        onClick={handleRegister}
+                        className="text-green-800 font-semibold hover:text-green-950 hover:underline transition"
+                    >
+                        Register Now
+                    </button>
+                </div>
             </form>
+
         </div>
     );
 }

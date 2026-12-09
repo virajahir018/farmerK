@@ -23,42 +23,60 @@ userRouters.post("/verify-user", async (req, res) => {
     try {
         const { email } = req.body;
 
-        if (!email) {
-            return res.status(404).json({
-                message: "Email not define"
-            })
+        if (!email || typeof email !== "string") {
+            return res.status(400).json({
+                message: "Valid email is required"
+            });
         }
 
-        const user = await User.findOne({ email })
+        const normalizedEmail = email.trim().toLowerCase();
+
+        const user = await User.findOne({
+            email: normalizedEmail
+        });
 
         if (user) {
-            return res.status(404).json({
-                message: "user already registered"
-            })
+            return res.status(409).json({
+                message: "User already registered"
+            });
         }
 
+        // Generate 6 digit OTP
         const otp = crypto.randomInt(100000, 1000000).toString();
 
-        req.session.otp = otp;
-        req.session.email = email;
-
+        // Send OTP email
         await Transporter.sendMail({
             from: process.env.EMAIL_USER,
-            to: email,
-            subject: "Verifycation gmail",
-            text: `Your OTP ${otp}. This OTP is valid for 5 minutes.`
-        })
+            to: normalizedEmail,
+            subject: "Email Verification OTP",
+            text: `Your OTP is ${otp}. This OTP is valid for 5 minutes.`
+        });
 
-        res.json({
-            message: "OTP send successfully",
-        })
+        // Store OTP in session after email is sent
+        req.session.otp = otp;
+        req.session.email = normalizedEmail;
+        req.session.otpExpiry = Date.now() + 5 * 60 * 1000;
+
+        req.session.save((err) => {
+            if (err) {
+                return res.status(500).json({
+                    message: "Session save failed"
+                });
+            }
+
+            return res.status(200).json({
+                message: "OTP sent successfully"
+            });
+        });
 
     } catch (error) {
-        res.json({
-            message: error.message
-        })
+        console.error("Verify user error:", error);
+
+        return res.status(500).json({
+            message: "Unable to send OTP"
+        });
     }
-})
+});
 
 userRouters.post("/verify-otp", async (req, res) => {
     try {
@@ -139,7 +157,7 @@ userRouters.post("/register", async (req, res) => {
     }
 });
 
-userRouters.post("/login",  async (req, res) => {
+userRouters.post("/login", async (req, res) => {
     try {
         const { email, password } = req.body;
 
@@ -209,16 +227,13 @@ userRouters.post("/update", Auth, async (req, res) => {
     try {
         const { data } = req.body;
 
-        console.log(data)
-
-        if (!data) {
+        if (!data || typeof data !== "object") {
             return res.status(400).json({
                 message: "Invalid data"
             });
         }
 
         const {
-            role,
             contact,
             location,
             information,
@@ -226,12 +241,14 @@ userRouters.post("/update", Auth, async (req, res) => {
             produce
         } = data;
 
+        // Contact validation
         if (!contact || !location) {
             return res.status(400).json({
-                message: "All fields are required"
+                message: "Contact and location are required"
             });
         }
 
+        // Location validation
         const { city, state, district, pinCode } = location;
 
         if (!city || !state || !district || !pinCode) {
@@ -240,48 +257,69 @@ userRouters.post("/update", Auth, async (req, res) => {
             });
         }
 
-        if (!["user", "farmer", "admin"].includes(role)) {
+        // Array validation
+        if (
+            !Array.isArray(preferences) ||
+            !Array.isArray(produce)
+        ) {
             return res.status(400).json({
-                message: "Invalid role"
+                message: "Preferences and produce must be arrays"
             });
         }
 
-        const preferencesSplite = preferences.split(",");
-        const produceSplit = produce.split(",");
+        // Clean arrays
+        const preferencesArray = preferences
+            .map(item => String(item).trim())
+            .filter(Boolean);
 
-        console.log(preferencesSplite);
-        console.log(produceSplit);
+        const produceArray = produce
+            .map(item => String(item).trim())
+            .filter(Boolean);
 
+        // Update data
         const userData = {
-            role,
-            contact,
+            contact: contact.trim(),
+
             location: {
-                city,
-                district,
-                state,
-                pinCode
+                city: city.trim(),
+                district: district.trim(),
+                state: state.trim(),
+                pinCode: pinCode.trim()
             },
-            information,
-            preferences: preferencesSplite,
-            produce: produceSplit
+
+            information: information?.trim() || "",
+
+            preferences: preferencesArray,
+
+            produce: produceArray
         };
 
+        // req.user must contain authenticated user's ID
         const user = await User.findByIdAndUpdate(
             req.user,
             { $set: userData },
-            { new: true, runValidators: true }
-        ).select("-password")
+            {
+                new: true,
+                runValidators: true
+            }
+        ).select("-password");
 
+        if (!user) {
+            return res.status(404).json({
+                message: "User not found"
+            });
+        }
 
         return res.status(200).json({
             message: "User updated successfully",
             user
         });
 
-
     } catch (error) {
+        console.error("Update profile error:", error);
+
         return res.status(500).json({
-            message: error.message
+            message: "Unable to update profile"
         });
     }
 });
@@ -295,7 +333,7 @@ userRouters.get("/profile", Auth, async (req, res) => {
         message: "User profile",
         user
     })
-    
+
 })
 
 userRouters.post("/logout", Auth, (req, res) => {

@@ -1,4 +1,4 @@
-import Products from './component2/Products';
+import Products from '../productComponents/Products';
 
 
 export default function Home() {
