@@ -12,10 +12,12 @@ cartRouter.post("/add/:id", Auth, async (req, res) => {
         const productId = req.params.id;
         let { quantity } = req.body;
 
-        quantity = Number(quantity);
+        quantity = Number(quantity ?? 1);
 
-        if (!quantity) {
-            quantity = 1;
+        if (!Number.isInteger(quantity) || quantity <= 0) {
+            return res.status(400).json({
+                message: "Quantity must be a positive integer"
+            });
         }
 
         const product = await Products.findById(productId)
@@ -58,7 +60,6 @@ cartRouter.post("/add/:id", Auth, async (req, res) => {
     } catch (error) {
         return res.status(500).json({
             message: error.message,
-            message: console.log(error.message)
         })
     }
 })
@@ -118,16 +119,24 @@ cartRouter.get("/all", Auth, async (req, res) => {
 
         ])
 
-        res.json(
-            {
-                product: cart[0].items,
-                total: cart[0].totalPrice
-            })
+        if (!cart.length) {
+            return res.status(200).json({
+                items: [],
+                totalPrice: 0
+            });
+        }
+
+        return res.status(200).json({
+            items: cart[0].items,
+            totalPrice: cart[0].totalPrice
+        });
 
     } catch (error) {
+        console.error(error);
+
         return res.status(500).json({
             message: error.message
-        })
+        });
     }
 })
 

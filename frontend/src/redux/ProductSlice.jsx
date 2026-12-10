@@ -3,7 +3,7 @@ import { API } from "../util/api/userApi";
 
 export const fetchProducts = createAsyncThunk("products/fetchProducts", async (page, thunkAPI) => {
     try {
-        const response = await API.get("/product/all", {
+        const response = await API.get("/products/all", {
             params: {
                 page: page
             },

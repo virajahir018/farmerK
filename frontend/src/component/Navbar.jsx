@@ -1,6 +1,6 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { FaShoppingCart, FaUserAlt } from "react-icons/fa";
+import { FaShoppingCart, FaUserAlt, FaSearch } from "react-icons/fa";
 import { useSelector } from 'react-redux';
 
 export default function Navbar() {
@@ -17,6 +17,16 @@ export default function Navbar() {
           </Link>
         </div>
 
+        <div className="relative w-full max-w-md">
+          <input
+            type="text"
+            placeholder="Search products..."
+            className="w-full pl-11 pr-4 py-2.5 rounded-full border border-gray-300 bg-white text-gray-700 outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 transition"
+          />
+
+          <FaSearch className="absolute left-4 top-1/2 -translate-y-1/2 text-gray-400" />
+        </div>
+
         <ul className="flex items-center gap-6 text-white">
 
           <li>
@@ -30,7 +40,7 @@ export default function Navbar() {
 
           <li>
             <Link
-              to="#"
+              to="/cart"
               className=" font-semibold hover:text-green-400 transition duration-200"
             >
               <FaShoppingCart className="text-xl cursor-pointer hover:text-green-400" />

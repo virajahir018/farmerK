@@ -2,10 +2,12 @@ import React, { useEffect } from "react";
 
 import { useDispatch, useSelector } from "react-redux";
 import { fetchProducts, setPage } from "../redux/ProductSlice";
+import { useNavigate } from "react-router-dom";
 
 export default function Products() {
 
     const dispatch = useDispatch();
+    const navigate = useNavigate();
 
     const {
         products,
@@ -79,6 +81,7 @@ export default function Products() {
 
                                 {products.map((item) => (
                                     <div
+                                        onClick={() => navigate(`/product/${item._id}`)}
                                         key={item._id}
                                         className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden hover:shadow-xl hover:-translate-y-1 transition-all duration-300"
                                     >
@@ -166,7 +169,7 @@ export default function Products() {
                 </p>
 
             </div>
-        </div>
+        </div >
 
     );
 }

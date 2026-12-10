@@ -1,7 +1,7 @@
 
 import React from 'react'
 import { useDispatch, useSelector } from 'react-redux'
-import { FaSignOutAlt, FaEdit } from 'react-icons/fa';
+import { FaSignOutAlt, FaEdit, FaProductHunt, FaBox, FaPlus } from 'react-icons/fa';
 import {
     FaUser,
     FaPhone,
@@ -233,6 +233,20 @@ export default function Profile() {
                     </div>
 
                 </div>
+
+                {/* Product Add */}
+                {user?.role === "farmer" && (
+                    <div className="flex justify-end mt-6">
+                        <button
+                            onClick={() => navigate('/addProduct-User')}
+                            className="flex items-center gap-2 bg-green-800 text-white px-5 py-2.5 rounded-xl font-semibold hover:bg-green-900 transition"
+                        >
+                            <FaPlus />
+                            Add Product
+                        </button>
+                    </div>
+                )}
+
                 {/* Logout Button */}
                 <div className="flex justify-end mt-8">
                     <button

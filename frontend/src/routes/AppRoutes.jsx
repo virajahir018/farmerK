@@ -5,6 +5,10 @@ import Login from '../userComponents/Login'
 import Profile from '../userComponents/Profile'
 import UpdateUser from '../userComponents/UpdateUser'
 import VerifyUser from '../userComponents/VerifyUser'
+import RegisterUSer from '../userComponents/RegisterUSer'
+import AddProduct from '../userComponents/AddProduct'
+import ProductDetails from '../productComponents/ProductDetails'
+import Cart from '../productComponents/Cart'
 
 export default function AppRoutes() {
     return (
@@ -14,6 +18,10 @@ export default function AppRoutes() {
             <Route path='/profile' element={<Profile />} />
             <Route path='/update-User' element={<UpdateUser />} />
             <Route path='/verify-User' element={<VerifyUser />} />
+            <Route path='/register-User' element={<RegisterUSer />} />
+            <Route path='/addProduct-User' element={<AddProduct />} />
+            <Route path='/product/:id' element={<ProductDetails />} />
+            <Route path='/cart' element={<Cart />} />
         </Routes>
     )
 }

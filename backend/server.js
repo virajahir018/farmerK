@@ -38,7 +38,7 @@ app.use(session({
 }));
 
 app.use("/user", userRouters);
-app.use("/product", productsRouters);
+app.use("/products", productsRouters);
 app.use("/cart", cartRouter);
 
 app.get("/", (req, res) => {
