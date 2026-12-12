@@ -3,6 +3,7 @@ import productReducer from "./ProductSlice";
 import authReducer from "./AuthSlice.js";
 
 export const store = configureStore({
+
     reducer: {
         productsData: productReducer,
         auth: authReducer

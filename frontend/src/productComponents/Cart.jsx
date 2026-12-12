@@ -3,6 +3,7 @@ import React, { useEffect, useState } from "react";
 import { API } from "../util/api/userApi";
 import { FaShoppingCart } from "react-icons/fa";
 import { FiTrash2 } from "react-icons/fi";
+import { useNavigate } from "react-router-dom";
 
 export default function Cart() {
 
@@ -10,6 +11,8 @@ export default function Cart() {
     const [totalPrice, setTotalPrice] = useState(0);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
+    
+    const navigate = useNavigate();
 
     // GET CART
     const fetchCart = async () => {

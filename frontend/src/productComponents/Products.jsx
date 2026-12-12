@@ -12,6 +12,7 @@ export default function Products() {
     const {
         products,
         page,
+        searchName,
         totalPages,
         totalProduct,
         loading,
@@ -20,13 +21,22 @@ export default function Products() {
 
     useEffect(() => {
 
-        const request = dispatch(fetchProducts(page));
+        // console.log("Page:", page);
+        // console.log("Search:", searchName);
+
+        const request = dispatch(
+            fetchProducts({ page, searchName })
+        );
+
+        // request.unwrap()
+        //     .then((data) => console.log("API DATA:", data))
+        //     .catch((err) => console.log("API ERROR:", err));
 
         return () => {
             request.abort();
         };
 
-    }, [dispatch, page]);
+    }, [dispatch, page, searchName]);
 
 
     const handleNext = () => {

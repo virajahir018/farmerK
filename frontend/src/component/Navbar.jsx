@@ -1,11 +1,43 @@
-import React from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { FaShoppingCart, FaUserAlt, FaSearch } from "react-icons/fa";
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
+import { setSearchName } from '../redux/ProductSlice';
 
 export default function Navbar() {
-
   const { isLogin } = useSelector((state) => state.auth)
+
+  const userRef = useRef(null);
+  const dispatch = useDispatch();
+
+  const [value, setValue] = useState("");
+
+  function handleSearch(value) {
+
+    setValue(value);
+
+    clearTimeout(userRef.current);
+
+    userRef.current = setTimeout(() => {
+      dispatch(setSearchName(value.trim()));
+    }, 500);
+  }
+
+  useEffect(() => {
+
+    return () => {
+      clearTimeout(userRef.current);
+    };
+
+  }, []);
+
+  // useEffect(() => {
+  //   const promise = dispatch(fetchProducts({ searchName, page }))
+
+  //   return () => {
+  //     promise.abort();
+  //   }
+  // }, [searchName, dispatch]);
 
   return (
     <nav className="navbar w-full bg-green-900">
@@ -17,8 +49,12 @@ export default function Navbar() {
           </Link>
         </div>
 
+        {/* Search bar */}
+
         <div className="relative w-full max-w-md">
           <input
+            value={value}
+            onChange={(e) => handleSearch(e.target.value)}
             type="text"
             placeholder="Search products..."
             className="w-full pl-11 pr-4 py-2.5 rounded-full border border-gray-300 bg-white text-gray-700 outline-none focus:ring-2 focus:ring-green-500 focus:border-green-500 transition"
@@ -28,15 +64,6 @@ export default function Navbar() {
         </div>
 
         <ul className="flex items-center gap-6 text-white">
-
-          <li>
-            <Link
-              to="/"
-              className="font-semibold hover:text-green-400 transition duration-200"
-            >
-              Home
-            </Link>
-          </li>
 
           <li>
             <Link

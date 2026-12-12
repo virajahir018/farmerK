@@ -1,11 +1,12 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { API } from "../util/api/userApi";
 
-export const fetchProducts = createAsyncThunk("products/fetchProducts", async (page, thunkAPI) => {
+export const fetchProducts = createAsyncThunk("products/fetchProducts", async ({ page = 1, searchName = "" } = {}, thunkAPI) => {
     try {
         const response = await API.get("/products/all", {
             params: {
-                page: page
+                page,
+                name: searchName
             },
             signal: thunkAPI.signal
         })
@@ -24,8 +25,10 @@ const initialState = {
     products: [],
     page: 1,
     limit: 4,
+    searchName: null,
     totalProduct: 0,
     totalPages: 0,
+    currentRequestId: null,
     loading: false,
     error: null
 }
@@ -38,6 +41,10 @@ const productSlice = createSlice({
     reducers: {
         setPage: (state, action) => {
             state.page = action.payload
+        },
+        setSearchName: (state, action) => {
+            state.searchName = action.payload
+            state.page = 1
         }
     },
 
@@ -45,13 +52,20 @@ const productSlice = createSlice({
 
         builder
 
-            .addCase(fetchProducts.pending, (state) => {
+            .addCase(fetchProducts.pending, (state, action) => {
                 state.loading = true;
                 state.error = null;
+                state.currentRequestId = action.meta.requestId;
             })
 
             .addCase(fetchProducts.fulfilled, (state, action) => {
+
+                if (state.currentRequestId !== action.meta.requestId) {
+                    return;
+                }
+
                 state.loading = false;
+                state.currentRequestId = null;
 
                 state.products = action.payload.products;
                 state.totalProduct = action.payload.totalProduct;
@@ -59,14 +73,21 @@ const productSlice = createSlice({
             })
 
             .addCase(fetchProducts.rejected, (state, action) => {
-                if (action.meta.aborted) return;
+
+                if (state.currentRequestId !== action.meta.requestId) {
+                    return;
+                }
 
                 state.loading = false;
+                state.currentRequestId = null;
+
+                if (action.meta.aborted) return;
+
                 state.error = action.payload || action.error.message
             })
     }
 });
 
-export const { setPage } = productSlice.actions;
+export const { setPage, setSearchName } = productSlice.actions;
 
 export default productSlice.reducer;

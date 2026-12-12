@@ -9,6 +9,7 @@ import RegisterUSer from '../userComponents/RegisterUSer'
 import AddProduct from '../userComponents/AddProduct'
 import ProductDetails from '../productComponents/ProductDetails'
 import Cart from '../productComponents/Cart'
+import Checkout from '../productComponents/Checkout'
 
 export default function AppRoutes() {
     return (
@@ -22,6 +23,7 @@ export default function AppRoutes() {
             <Route path='/addProduct-User' element={<AddProduct />} />
             <Route path='/product/:id' element={<ProductDetails />} />
             <Route path='/cart' element={<Cart />} />
+            <Route path='/checkout' element={<Checkout />} />
         </Routes>
     )
 }

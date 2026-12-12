@@ -154,7 +154,7 @@ productsRouters.get("/all_", async (req, res) => {
 
 productsRouters.get("/all", async (req, res) => {
     try {
-        const page = Math.max(1, parseInt(req.query.page, 10));
+        const page = Math.max(1, parseInt(req.query.page, 10) || 1);
         const limit = 4;
 
         const skip = (page - 1) * limit;
@@ -174,9 +174,7 @@ productsRouters.get("/all", async (req, res) => {
             .skip(skip)
             .limit(limit);
 
-        const totalProduct = await Products.countDocuments({
-            availability: true
-        });
+        const totalProduct = await Products.countDocuments(filter);
 
 
         const totalPages = Math.ceil(totalProduct / limit);

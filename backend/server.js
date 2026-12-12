@@ -9,6 +9,7 @@ const userRouters = require("./routes/user");
 const productsRouters = require("./routes/products");
 const connectDB = require("./config/db");
 const cartRouter = require("./routes/cart");
+const orderRouter = require("./routes/order");
 
 const app = express();
 const PORT = process.env.PORT;
@@ -40,6 +41,7 @@ app.use(session({
 app.use("/user", userRouters);
 app.use("/products", productsRouters);
 app.use("/cart", cartRouter);
+app.use("/order", orderRouter);
 
 app.get("/", (req, res) => {
     res.json({
