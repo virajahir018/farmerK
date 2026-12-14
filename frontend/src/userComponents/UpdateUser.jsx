@@ -23,17 +23,17 @@ export default function UpdateUser() {
             pinCode: ""
         },
         information: "",
-        preferences: "",
-        produce: ""
+        preferences: [],
+        produce: []
     });
+    const [preferencesInput, setPreferencesInput] = useState("");
+    const [produceInput, setProduceInput] = useState("");
 
     // Existing user data form mein set karna
     useEffect(() => {
-
         if (user) {
             setFormData({
                 role: user.role || "user",
-
                 contact: user.contact || "",
 
                 location: {
@@ -44,11 +44,22 @@ export default function UpdateUser() {
                 },
 
                 information: user.information || "",
-                preferences: user.preferences || "",
-                produce: user.produce || ""
-            });
-        }
 
+                preferences: Array.isArray(user.preferences)
+                    ? user.preferences
+                    : [],
+
+                produce: Array.isArray(user.produce)
+                    ? user.produce
+                    : []
+            });
+            setPreferencesInput(
+                Array.isArray(user.preferences) ? user.preferences.join(", ") : ""
+            );
+            setProduceInput(
+                Array.isArray(user.produce) ? user.produce.join(", ") : ""
+            );
+        }
     }, [user]);
 
 
@@ -62,7 +73,6 @@ export default function UpdateUser() {
             [name]: value
         }));
     };
-
 
     // Location input change
     const handleLocationChange = (e) => {
@@ -86,7 +96,19 @@ export default function UpdateUser() {
 
         try {
 
-            await dispatch(updateProfile(formData)).unwrap();
+            const profileData = {
+                ...formData,
+                preferences: preferencesInput
+                    .split(",")
+                    .map((item) => item.trim())
+                    .filter(Boolean),
+                produce: produceInput
+                    .split(",")
+                    .map((item) => item.trim())
+                    .filter(Boolean)
+            };
+
+            await dispatch(updateProfile(profileData)).unwrap();
 
             alert("Profile updated successfully!");
             navigate("/profile")
@@ -220,9 +242,8 @@ export default function UpdateUser() {
 
                     <input
                         type="text"
-                        name="preferences"
-                        value={formData.preferences}
-                        onChange={handleChange}
+                        value={preferencesInput}
+                        onChange={(e) => setPreferencesInput(e.target.value)}
                         placeholder="vegetables, fruits"
                         className="w-full border p-2 rounded"
                     />
@@ -235,9 +256,8 @@ export default function UpdateUser() {
 
                     <input
                         type="text"
-                        name="produce"
-                        value={formData.produce}
-                        onChange={handleChange}
+                        value={produceInput}
+                        onChange={(e) => setProduceInput(e.target.value)}
                         placeholder="rice, cotton"
                         className="w-full border p-2 rounded"
                     />

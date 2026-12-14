@@ -140,7 +140,7 @@ userRouters.post("/register", async (req, res) => {
         await User.create({
             name,
             email,
-            password: hash
+            password: hash,
         });
 
         delete req.session.email;
@@ -227,6 +227,8 @@ userRouters.post("/update", Auth, async (req, res) => {
     try {
         const { data } = req.body;
 
+        console.log(data)
+
         if (!data || typeof data !== "object") {
             return res.status(400).json({
                 message: "Invalid data"
@@ -238,7 +240,8 @@ userRouters.post("/update", Auth, async (req, res) => {
             location,
             information,
             preferences,
-            produce
+            produce,
+            role
         } = data;
 
         // Contact validation
@@ -279,6 +282,7 @@ userRouters.post("/update", Auth, async (req, res) => {
         // Update data
         const userData = {
             contact: contact.trim(),
+            role: role.trim(),
 
             location: {
                 city: city.trim(),

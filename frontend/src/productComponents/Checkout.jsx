@@ -34,11 +34,7 @@ export default function Checkout() {
                 deliveryAddress: address
             });
 
-            navigate("/order-success", {
-                state: {
-                    order: response.data.order
-                }
-            });
+            navigate(`/order-success/${response.data.order._id}`);
 
         } catch (error) {
             setError(

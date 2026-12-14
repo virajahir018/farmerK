@@ -2,6 +2,8 @@ const express = require("express");
 const Cart = require("../models/Cart");
 const Products = require("../models/Products");
 const Order = require("../models/Order");
+const Auth = require("../middleware/Auth");
+const { default: mongoose } = require("mongoose");
 
 const orderRouter = express.Router();
 
@@ -56,6 +58,147 @@ orderRouter.post("/place", Auth, async (req, res) => {
 
         return res.status(201).json({
             message: "Order placed successfully",
+            order
+        });
+
+    } catch (error) {
+        console.error(error);
+
+        return res.status(500).json({
+            message: error.message
+        });
+    }
+});
+
+orderRouter.get("/all", Auth, async (req, res) => {
+    try {
+        const orders = await Order.find({
+            user: req.user
+        }).sort({ createdAt: -1 });
+
+        console.log("Orders:", orders);
+
+        return res.status(200).json({
+            message: "Orders fetched successfully",
+            totalOrders: orders.length,
+            orders
+        });
+
+
+    } catch (error) {
+        return res.status(500).json({
+            message: error.message
+        });
+    }
+});
+
+orderRouter.get("/farmer/all", Auth, async (req, res) => {
+    try {
+        const farmerId = new mongoose.Types.ObjectId(req.user);
+
+        const orders = await Order.aggregate([
+            {
+                $unwind: "$items"
+            },
+            {
+                $lookup: {
+                    from: "products",
+                    localField: "items.product",
+                    foreignField: "_id",
+                    as: "productData"
+                }
+            },
+            {
+                $unwind: "$productData"
+            },
+            {
+                $match: {
+                    "productData.user": farmerId
+                }
+            },
+            {
+                $group: {
+                    _id: "$_id",
+
+                    items: {
+                        $push: {
+                            product: "$productData",
+                            quantity: "$items.quantity",
+                            subtotal: "$items.subtotal"
+                        }
+                    },
+
+                    farmerTotal: {
+                        $sum: {
+                            $multiply: [
+                                "$productData.price",
+                                "$items.quantity"
+                            ]
+                        }
+                    },
+
+                    orderStatus: {
+                        $first: "$orderStatus"
+                    },
+
+                    paymentMethod: {
+                        $first: "$paymentMethod"
+                    },
+
+                    deliveryAddress: {
+                        $first: "$deliveryAddress"
+                    },
+
+                    createdAt: {
+                        $first: "$createdAt"
+                    }
+                }
+            },
+            {
+                $sort: {
+                    createdAt: -1
+                }
+            }
+        ]);
+
+        return res.status(200).json({
+            message: "Farmer orders fetched successfully",
+            totalOrders: orders.length,
+            orders
+        });
+
+    } catch (error) {
+        console.error(error);
+
+        return res.status(500).json({
+            message: error.message
+        });
+    }
+});
+
+orderRouter.get("/:id", Auth, async (req, res) => {
+    try {
+        const { id } = req.params;
+
+        if (!id) {
+            return res.status(400).json({
+                message: "Please enter ID"
+            });
+        }
+
+        const order = await Order.findOne({
+            _id: id,
+            user: req.user
+        }).populate("items.product");
+
+        if (!order) {
+            return res.status(404).json({
+                message: "Order not found"
+            });
+        }
+
+        return res.status(200).json({
+            message: "Order found successfully",
             order
         });
 

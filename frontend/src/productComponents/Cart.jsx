@@ -11,7 +11,7 @@ export default function Cart() {
     const [totalPrice, setTotalPrice] = useState(0);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
-    
+
     const navigate = useNavigate();
 
     // GET CART
@@ -154,7 +154,10 @@ export default function Cart() {
                                 </span>
                             </div>
 
-                            <button className="mt-6 w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-3 rounded-xl transition">
+                            <button
+                                onClick={() => navigate("/checkout")}
+                                disabled={loading}
+                                className="mt-6 w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-3 rounded-xl transition">
                                 Proceed to Checkout
                             </button>
 

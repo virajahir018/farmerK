@@ -10,6 +10,9 @@ import AddProduct from '../userComponents/AddProduct'
 import ProductDetails from '../productComponents/ProductDetails'
 import Cart from '../productComponents/Cart'
 import Checkout from '../productComponents/Checkout'
+import OrderSuccess from '../productComponents/OrderSuccess'
+import MyOrders from '../userComponents/MyOrders'
+import FarmerOrders from '../productComponents/FarmerOrders'
 
 export default function AppRoutes() {
     return (
@@ -24,6 +27,9 @@ export default function AppRoutes() {
             <Route path='/product/:id' element={<ProductDetails />} />
             <Route path='/cart' element={<Cart />} />
             <Route path='/checkout' element={<Checkout />} />
+            <Route path="/order-success/:id" element={<OrderSuccess />} />
+            <Route path="/my-orders" element={<MyOrders />} />
+            <Route path="/farmer-orders" element={<FarmerOrders />} />
         </Routes>
     )
 }
