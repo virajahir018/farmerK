@@ -1,7 +1,7 @@
 import React, { useEffect } from "react";
 
 import { useDispatch, useSelector } from "react-redux";
-import { fetchProducts, setPage } from "../redux/ProductSlice";
+import { fetchProducts, setPage } from "../../redux/ProductSlice";
 import { useNavigate } from "react-router-dom";
 
 export default function Products() {

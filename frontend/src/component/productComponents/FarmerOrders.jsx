@@ -1,9 +1,8 @@
 
 import React, { useEffect, useState } from "react";
-import { API } from "../util/api/userApi";
-import { FaBoxOpen } from "react-icons/fa";
+import { API } from "../../util/api/userApi";
 
-export default function MyOrders() {
+export default function FarmerOrders() {
 
     const [orders, setOrders] = useState([]);
     const [loading, setLoading] = useState(true);
@@ -12,8 +11,7 @@ export default function MyOrders() {
     useEffect(() => {
         const fetchOrders = async () => {
             try {
-                const response = await API.get("/order/all");
-
+                const response = await API.get("/order/farmer/all");
                 setOrders(response.data.orders);
 
             } catch (error) {
@@ -30,47 +28,31 @@ export default function MyOrders() {
     }, []);
 
     if (loading) {
-        return (
-            <div className="text-center py-20">
-                Loading orders...
-            </div>
-        );
+        return <p className="text-center py-10">Loading orders...</p>;
     }
 
     if (error) {
-        return (
-            <p className="text-center text-red-600 py-20">
-                {error}
-            </p>
-        );
+        return <p className="text-center text-red-600 py-10">{error}</p>;
     }
 
     return (
-        <div className="min-h-screen bg-gray-50 py-10 px-4">
+        <div className="min-h-screen bg-gray-50 p-6">
 
             <div className="max-w-5xl mx-auto">
 
-                <h1 className="text-3xl font-bold text-gray-800 mb-8 flex items-center gap-3">
-                    <FaBoxOpen className="text-green-600" />
-                    My Orders
+                <h1 className="text-3xl font-bold mb-8">
+                    Orders for My Products
                 </h1>
 
                 {orders.length === 0 ? (
-
-                    <div className="bg-white rounded-xl shadow p-10 text-center">
-
-                        <FaBoxOpen className="text-5xl text-gray-300 mx-auto mb-4" />
-
+                    <div className="bg-white p-10 rounded-xl text-center">
                         <h2 className="text-xl font-semibold">
                             No Orders Yet
                         </h2>
-
                         <p className="text-gray-500 mt-2">
-                            Your orders will appear here.
+                            Orders containing your products will appear here.
                         </p>
-
                     </div>
-
                 ) : (
 
                     <div className="space-y-6">
@@ -79,17 +61,15 @@ export default function MyOrders() {
 
                             <div
                                 key={order._id}
-                                className="bg-white rounded-xl shadow-sm p-6"
+                                className="bg-white rounded-xl shadow p-6"
                             >
 
-                                {/* ORDER HEADER */}
                                 <div className="flex flex-col sm:flex-row justify-between gap-3 border-b pb-4">
 
                                     <div>
                                         <p className="text-sm text-gray-500">
                                             Order ID
                                         </p>
-
                                         <p className="font-semibold break-all">
                                             {order._id}
                                         </p>
@@ -99,7 +79,6 @@ export default function MyOrders() {
                                         <p className="text-sm text-gray-500">
                                             Order Date
                                         </p>
-
                                         <p className="font-semibold">
                                             {new Date(order.createdAt).toLocaleDateString("en-IN")}
                                         </p>
@@ -107,38 +86,42 @@ export default function MyOrders() {
 
                                     <div>
                                         <p className="text-sm text-gray-500">
-                                            Order Status
+                                            Status
                                         </p>
-
-                                        <span className="inline-block mt-1 bg-green-100 text-green-700 px-3 py-1 rounded-full text-sm font-semibold">
+                                        <p className="font-semibold text-green-700">
                                             {order.orderStatus}
-                                        </span>
+                                        </p>
                                     </div>
 
                                 </div>
 
-                                {/* PRODUCTS */}
                                 <div className="py-4 space-y-4">
 
                                     {order.items.map((item, index) => (
 
                                         <div
-                                            key={item._id || index}
-                                            className="flex justify-between items-center gap-3"
+                                            key={item.product._id || index}
+                                            className="flex items-center gap-4"
                                         >
 
-                                            <div>
-                                                <h3 className="font-semibold text-gray-800">
-                                                    {item.name}
+                                            <img
+                                                src={item.product.images?.[0]?.image}
+                                                alt={item.product.name}
+                                                className="w-20 h-20 object-cover rounded-lg"
+                                            />
+
+                                            <div className="flex-1">
+                                                <h3 className="font-semibold">
+                                                    {item.product.name}
                                                 </h3>
 
                                                 <p className="text-sm text-gray-500">
-                                                    ₹{item.price} × {item.quantity}
+                                                    ₹{item.product.price} × {item.quantity}
                                                 </p>
                                             </div>
 
                                             <p className="font-semibold">
-                                                ₹{item.subtotal}
+                                                ₹{item.product.price * item.quantity}
                                             </p>
 
                                         </div>
@@ -147,26 +130,23 @@ export default function MyOrders() {
 
                                 </div>
 
-                                {/* ORDER FOOTER */}
-                                <div className="border-t pt-4 flex flex-col sm:flex-row justify-between gap-3">
+                                <div className="border-t pt-4 flex justify-between gap-3">
 
                                     <div>
                                         <p className="text-sm text-gray-500">
-                                            Payment Method
+                                            Payment
                                         </p>
-
                                         <p className="font-semibold">
-                                            Cash on Delivery
+                                            {order.paymentMethod}
                                         </p>
                                     </div>
 
-                                    <div>
+                                    <div className="text-right">
                                         <p className="text-sm text-gray-500">
-                                            Total Amount
+                                            Your Products Total
                                         </p>
-
                                         <p className="text-xl font-bold text-green-700">
-                                            ₹{order.totalPrice}
+                                            ₹{order.farmerTotal}
                                         </p>
                                     </div>
 
@@ -177,11 +157,9 @@ export default function MyOrders() {
                         ))}
 
                     </div>
-
                 )}
 
             </div>
-
         </div>
     );
 }

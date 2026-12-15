@@ -1,6 +1,6 @@
 
 import React, { useEffect, useState } from 'react'
-import { API } from '../util/api/userApi';
+import { API } from '../../util/api/userApi';
 import { useNavigate } from 'react-router-dom';
 
 export default function VerifyUser() {

@@ -1,18 +1,24 @@
 import React from 'react'
 import { Route, Routes } from 'react-router-dom'
 import Home from '../component/Home'
-import Login from '../userComponents/Login'
-import Profile from '../userComponents/Profile'
-import UpdateUser from '../userComponents/UpdateUser'
-import VerifyUser from '../userComponents/VerifyUser'
-import RegisterUSer from '../userComponents/RegisterUSer'
-import AddProduct from '../userComponents/AddProduct'
-import ProductDetails from '../productComponents/ProductDetails'
-import Cart from '../productComponents/Cart'
-import Checkout from '../productComponents/Checkout'
-import OrderSuccess from '../productComponents/OrderSuccess'
-import MyOrders from '../userComponents/MyOrders'
-import FarmerOrders from '../productComponents/FarmerOrders'
+import Login from '../component/userComponents/Login'
+import Profile from '../component/userComponents/Profile'
+import UpdateUser from '../component/userComponents/UpdateUser'
+import VerifyUser from '../component/userComponents/VerifyUser'
+import RegisterUSer from '../component/userComponents/RegisterUSer'
+import AddProduct from '../component/userComponents/AddProduct'
+import ProductDetails from '../component/productComponents/ProductDetails'
+import Cart from '../component/productComponents/Cart'
+import Checkout from '../component/productComponents/Checkout'
+import OrderSuccess from '../component/productComponents/OrderSuccess'
+import MyOrders from '../component/userComponents/MyOrders'
+import FarmerOrders from '../component/productComponents/FarmerOrders'
+import AdminDashboard from '../component/adminComponents/AdminDashboard'
+import AdminLayout from '../component/adminComponents/AdminLayout'
+import ManageUsers from '../component/adminComponents/ManageUsers'
+import ManageFarmers from '../component/adminComponents/ManageFarmers'
+import ManageProducts from '../component/adminComponents/ManageProducts'
+import ManageOrders from '../component/adminComponents/ManageOrders'
 
 export default function AppRoutes() {
     return (
@@ -30,6 +36,14 @@ export default function AppRoutes() {
             <Route path="/order-success/:id" element={<OrderSuccess />} />
             <Route path="/my-orders" element={<MyOrders />} />
             <Route path="/farmer-orders" element={<FarmerOrders />} />
+            
+            <Route path="/admin" element={<AdminLayout />}>
+                <Route path="dashboard" element={<AdminDashboard />} />
+                <Route path="users" element={<ManageUsers />} />
+                <Route path="farmers" element={<ManageFarmers />} />
+                <Route path="products" element={<ManageProducts />} />
+                <Route path="orders" element={<ManageOrders />} />
+            </Route>
         </Routes>
     )
 }

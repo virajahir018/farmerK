@@ -1,6 +1,6 @@
 
 import React, { useEffect, useState } from "react";
-import { API } from "../util/api/userApi";
+import { API } from "../../util/api/userApi";
 import { FaShoppingCart } from "react-icons/fa";
 import { FiTrash2 } from "react-icons/fi";
 import { useNavigate } from "react-router-dom";

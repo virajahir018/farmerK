@@ -1,7 +1,7 @@
 
 import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { API } from "../util/api/userApi";
+import { API } from "../../util/api/userApi";
 import { FaCheckCircle, FaShoppingBag } from "react-icons/fa";
 
 export default function OrderSuccess() {

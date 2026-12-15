@@ -1,6 +1,6 @@
 
 import React, { useState } from "react";
-import { API } from "../util/api/userApi";
+import { API } from "../../util/api/userApi";
 
 export default function AddProduct() {
     const [formData, setFormData] = useState({

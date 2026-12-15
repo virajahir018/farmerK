@@ -155,7 +155,7 @@ productsRouters.get("/all_", async (req, res) => {
 productsRouters.get("/all", async (req, res) => {
     try {
         const page = Math.max(1, parseInt(req.query.page, 10) || 1);
-        const limit = 4;
+        const limit = 8;
 
         const skip = (page - 1) * limit;
 

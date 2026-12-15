@@ -67,6 +67,15 @@ export default function Navbar() {
 
           <li>
             <Link
+              to="/admin"
+              className=" font-semibold hover:text-green-400 transition duration-200"
+            >
+              <FaShoppingCart className="text-xl cursor-pointer hover:text-green-400" />
+
+            </Link>
+          </li>
+          <li>
+            <Link
               to="/cart"
               className=" font-semibold hover:text-green-400 transition duration-200"
             >

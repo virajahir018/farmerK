@@ -24,7 +24,7 @@ export const fetchProducts = createAsyncThunk("products/fetchProducts", async ({
 const initialState = {
     products: [],
     page: 1,
-    limit: 4,
+    limit: 8,
     searchName: null,
     totalProduct: 0,
     totalPages: 0,

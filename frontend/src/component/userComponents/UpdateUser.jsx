@@ -1,7 +1,7 @@
 
 import React, { useEffect, useState } from "react";
 import { useDispatch, useSelector } from "react-redux";
-import { updateProfile } from "../redux/AuthSlice.js.jsx";
+import { updateProfile } from "../../redux/AuthSlice.js.jsx";
 import { useNavigate } from "react-router-dom";
 
 export default function UpdateUser() {

@@ -11,7 +11,7 @@ import {
     FaSeedling,
     FaCalendarAlt
 } from 'react-icons/fa'
-import { logoutUser } from '../redux/AuthSlice.js.jsx';
+import { logoutUser } from '../../redux/AuthSlice.js.jsx';
 import { useNavigate } from 'react-router-dom';
 
 export default function Profile() {

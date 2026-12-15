@@ -48,7 +48,7 @@ export const checkAuth = createAsyncThunk(
     async (_, thunkAPI) => {
         try {
             const response = await API.get("/user/profile");
-
+            // console.log(response.data)
             return response.data;
 
         } catch (error) {
