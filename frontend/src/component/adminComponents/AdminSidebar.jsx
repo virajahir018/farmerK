@@ -14,10 +14,6 @@ export default function AdminSidebar() {
     return (
         <aside className="w-64 min-h-screen bg-green-900 text-white p-5">
 
-            <h2 className="text-2xl font-bold mb-10">
-                FarmerK Admin
-            </h2>
-
             <nav className="space-y-3">
 
                 {links.map((item) => (

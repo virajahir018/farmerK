@@ -36,8 +36,9 @@ export default function AppRoutes() {
             <Route path="/order-success/:id" element={<OrderSuccess />} />
             <Route path="/my-orders" element={<MyOrders />} />
             <Route path="/farmer-orders" element={<FarmerOrders />} />
-            
+
             <Route path="/admin" element={<AdminLayout />}>
+                <Route index element={<AdminDashboard />} />
                 <Route path="dashboard" element={<AdminDashboard />} />
                 <Route path="users" element={<ManageUsers />} />
                 <Route path="farmers" element={<ManageFarmers />} />
