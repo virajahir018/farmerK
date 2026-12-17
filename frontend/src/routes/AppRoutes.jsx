@@ -19,6 +19,7 @@ import ManageUsers from '../component/adminComponents/ManageUsers'
 import ManageFarmers from '../component/adminComponents/ManageFarmers'
 import ManageProducts from '../component/adminComponents/ManageProducts'
 import ManageOrders from '../component/adminComponents/ManageOrders'
+import ProtectedRoutes from './ProtectedRoute'
 
 export default function AppRoutes() {
     return (
@@ -31,19 +32,21 @@ export default function AppRoutes() {
             <Route path='/register-User' element={<RegisterUSer />} />
             <Route path='/addProduct-User' element={<AddProduct />} />
             <Route path='/product/:id' element={<ProductDetails />} />
-            <Route path='/cart' element={<Cart />} />
             <Route path='/checkout' element={<Checkout />} />
             <Route path="/order-success/:id" element={<OrderSuccess />} />
             <Route path="/my-orders" element={<MyOrders />} />
             <Route path="/farmer-orders" element={<FarmerOrders />} />
 
-            <Route path="/admin" element={<AdminLayout />}>
-                <Route index element={<AdminDashboard />} />
-                <Route path="dashboard" element={<AdminDashboard />} />
-                <Route path="users" element={<ManageUsers />} />
-                <Route path="farmers" element={<ManageFarmers />} />
-                <Route path="products" element={<ManageProducts />} />
-                <Route path="orders" element={<ManageOrders />} />
+            <Route element={<ProtectedRoutes />}>
+                <Route path='/cart' element={<Cart />} />
+                <Route path="/admin" element={<AdminLayout />}>
+                    <Route index element={<AdminDashboard />} />
+                    <Route path="dashboard" element={<AdminDashboard />} />
+                    <Route path="users" element={<ManageUsers />} />
+                    <Route path="farmers" element={<ManageFarmers />} />
+                    <Route path="products" element={<ManageProducts />} />
+                    <Route path="orders" element={<ManageOrders />} />
+                </Route>
             </Route>
         </Routes>
     )

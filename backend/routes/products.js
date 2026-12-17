@@ -131,51 +131,64 @@ productsRouters.post("/add", Auth, Role, upload.array("images", 10), async (req,
 }
 );
 
-productsRouters.get("/all_", async (req, res) => {
-    try {
-        const products = await Products.find({ availability: true })
-            .populate("user", "name")
-            .sort({ createdAt: -1 });
+// productsRouters.get("/all_", async (req, res) => {
+//     try {
+//         const products = await Products.find({ availability: true })
+//             .populate("user", "name")
+//             .sort({ createdAt: -1 });
 
-        return res.status(200).json({
-            message: "Products fetch successful",
-            total: products.length,
-            products
-        });
+//         return res.status(200).json({
+//             message: "Products fetch successful",
+//             total: products.length,
+//             products
+//         });
 
-    } catch (error) {
-        console.error("Fetch products error:", error);
+//     } catch (error) {
+//         console.error("Fetch products error:", error);
 
-        return res.status(500).json({
-            message: "Unable to fetch products"
-        });
-    }
-});
+//         return res.status(500).json({
+//             message: "Unable to fetch products"
+//         });
+//     }
+// });
 
 productsRouters.get("/all", async (req, res) => {
     try {
-        const page = Math.max(1, parseInt(req.query.page, 10) || 1);
+
+        const { page, name, maxPrice } = req.query;
+
+
+        const Fpage = Math.max(1, parseInt(page, 10) || 1);
         const limit = 8;
 
-        const skip = (page - 1) * limit;
+        const skip = (Fpage - 1) * limit;
 
-        const filter = { availability: true };
+        const search = { availability: true };
 
-        if (req.query.name) {
-            filter.name = {
-                $regex: req.query.name,
+        if (name) {
+            search.name = {
+                $regex: name,
                 $options: "i"
             };
         }
 
-        const products = await Products.find(filter)
-            .populate("user", "name")
-            .sort({ createdAt: -1, _id: -1 })
-            .skip(skip)
-            .limit(limit);
+        if (maxPrice) {
+            search.price = {
+                $gte: 0,
+                $lte: Number(maxPrice)
+            };
+        }
 
-        const totalProduct = await Products.countDocuments(filter);
+        console.log(search);
 
+        const products = await Products.aggregate([
+            { $match: search },
+            { $sort: { createdAt: -1, _id: -1 } },
+            { $skip: skip },
+            { $limit: limit }
+        ]);
+
+        const totalProduct = await Products.countDocuments(search);
 
         const totalPages = Math.ceil(totalProduct / limit);
 

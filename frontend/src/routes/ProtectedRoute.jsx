@@ -1,18 +1,16 @@
-// import React from 'react'
-// import { Outlet, Navigate, Link } from 'react-router-dom'
+import React from 'react'
+import { Outlet, Navigate, Link } from 'react-router-dom'
 
-// import { useSelector } from 'react-redux'
+import { useSelector } from 'react-redux'
 // import Navbar from '../component/Navbar';
 
-// export default function AppRoutes() {
-//     const { user, loading } = useSelector((state) => state.auth);
+export default function ProtectedRoutes() {
+    const { user, loading } = useSelector((state) => state.auth);
 
-//     // console.log(user, "userApproute")
+    // console.log(user, "userApproute")
 
-//     if (!user) {
-//         return <Link to="/login" />
-//     }
+    if (loading) return null;
 
-//     return user ? <Outlet /> : <Navigate to="/login" replace />
+    return user ? <Outlet /> : <Navigate to="/login" replace />
 
-// }
+}
