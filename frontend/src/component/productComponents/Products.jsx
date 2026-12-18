@@ -5,7 +5,7 @@ import { fetchProducts, setMaxPrice, setPage } from "../../redux/ProductSlice";
 import { useNavigate } from "react-router-dom";
 
 export default function Products() {
-    // const [maxprice, setMaxPrice] = useState(500);
+    const [price, setPrice] = useState(0);
     // const [category, setCategory] = useState("");
 
     const dispatch = useDispatch();
@@ -15,7 +15,7 @@ export default function Products() {
         products,
         page,
         searchName,
-        maxprice,
+        maxPrice,
         totalPages,
         totalProduct,
         loading,
@@ -28,7 +28,7 @@ export default function Products() {
         // console.log("Search:", searchName);
 
         const request = dispatch(
-            fetchProducts({ page, searchName, maxprice })
+            fetchProducts({ page, searchName, maxPrice })
         );
 
         // request.unwrap()
@@ -39,7 +39,7 @@ export default function Products() {
             request.abort();
         };
 
-    }, [dispatch, page, searchName, maxprice]);
+    }, [dispatch, page, searchName, maxPrice]);
 
 
     const handleNext = () => {
@@ -58,12 +58,16 @@ export default function Products() {
 
     };
 
-    const categories = ["Fruits", "Vegetables", "Grains"];
+    // const categories = ["Fruits", "Vegetables", "Grains"];
 
-    const handleCategory = (value) => {
-        dispatch(setMaxPrice((prev) => prev === value ? "" : value));
+    const handlePrice = (value) => {
+        let newPrice = maxPrice === value ? "" : value;
+
+        dispatch(setMaxPrice(newPrice));
     };
 
+    // console.log("MaxPrice : ", maxPrice)
+    // console.log("Page : ", page)
 
     return (
         <div className="px-4 py-8">
@@ -91,17 +95,17 @@ export default function Products() {
                         <div className="flex justify-between items-center mb-4">
                             <span className="text-sm text-gray-500">Price Range</span>
                             <span className="text-green-700 font-bold">
-                                ₹0 - ₹{maxprice}
+                                ₹0 - ₹{maxPrice}
                             </span>
                         </div>
 
                         <input
                             type="range"
                             min="0"
-                            maxprice="500"
+                            max="500"
                             step="10"
-                            value={maxprice}
-                            onChange={(e) => setMaxPrice(Number(e.target.value))}
+                            value={maxPrice}
+                            onChange={(e) => handlePrice(Number(e.target.value))}
                             className="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer accent-green-700"
                         />
 
@@ -114,7 +118,7 @@ export default function Products() {
                     <hr className="border-gray-200 mb-6" />
 
                     {/* Category Filter */}
-                    <div className="mb-8">
+                    {/* <div className="mb-8">
                         <h1 className="text-xl font-bold text-gray-800 mb-5">
                             Categories
                         </h1>
@@ -138,13 +142,12 @@ export default function Products() {
                                 </label>
                             ))}
                         </div>
-                    </div>
+                    </div> */}
 
                     {/* Clear Button */}
                     <button
                         onClick={() => {
-                            setMaxPrice(500);
-                            setCategory("");
+                            handlePrice(500)
                         }}
                         className="w-full py-3 bg-green-700 text-white font-semibold rounded-xl hover:bg-green-800 active:scale-95 transition duration-200 shadow-md"
                     >
