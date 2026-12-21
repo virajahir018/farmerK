@@ -1,4 +1,4 @@
-function Role(req, res, next) {
+function Farmer(req, res, next) {
 
     if (req.session.userRole === "farmer" || req.session.userRole === "admin") {
         return next();
@@ -10,4 +10,4 @@ function Role(req, res, next) {
 
 }
 
-module.exports = Role
+module.exports = Farmer

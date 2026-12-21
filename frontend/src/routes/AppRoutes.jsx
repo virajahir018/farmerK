@@ -20,6 +20,8 @@ import ManageFarmers from '../component/adminComponents/ManageFarmers'
 import ManageProducts from '../component/adminComponents/ManageProducts'
 import ManageOrders from '../component/adminComponents/ManageOrders'
 import ProtectedRoutes from './ProtectedRoute'
+import MyProducts from '../component/productComponents/MyProducts'
+import EditProduct from '../component/productComponents/EditProduct'
 
 export default function AppRoutes() {
     return (
@@ -36,6 +38,8 @@ export default function AppRoutes() {
             <Route path="/order-success/:id" element={<OrderSuccess />} />
             <Route path="/my-orders" element={<MyOrders />} />
             <Route path="/farmer-orders" element={<FarmerOrders />} />
+            <Route path="/my-products" element={<MyProducts />} />
+            <Route path="/edit-product/:id" element={<EditProduct />} />
 
             <Route element={<ProtectedRoutes />}>
                 <Route path='/cart' element={<Cart />} />

@@ -145,16 +145,29 @@ export default function Profile() {
 
                                         {/* Add Product */}
                                         {user?.role === "farmer" && (
-                                            <button
-                                                onClick={() => {
-                                                    setMenuOpen(false);
-                                                    navigate("/addProduct-User");
-                                                }}
-                                                className="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium hover:bg-emerald-50 hover:text-emerald-800 transition cursor-pointer"
-                                            >
-                                                <FaPlus className="text-emerald-600" />
-                                                Add Product
-                                            </button>
+                                            <div>
+                                                <button
+                                                    onClick={() => {
+                                                        setMenuOpen(false);
+                                                        navigate("/addProduct-User");
+                                                    }}
+                                                    className="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium hover:bg-emerald-50 hover:text-emerald-800 transition cursor-pointer"
+                                                >
+                                                    <FaPlus className="text-emerald-600" />
+                                                    Add Product
+                                                </button>
+
+                                                <button
+                                                    onClick={() => {
+                                                        setMenuOpen(false);
+                                                        navigate("/my-products");
+                                                    }}
+                                                    className="w-full flex items-center gap-3 px-4 py-2.5 text-sm font-medium hover:bg-emerald-50 hover:text-emerald-800 transition cursor-pointer"
+                                                >
+                                                    <FaEdit className="text-emerald-600" />
+                                                    My Products
+                                                </button>
+                                            </div>
                                         )}
 
                                         {/* Edit Profile */}
