@@ -1,15 +1,19 @@
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { API } from "../../util/api/userApi";
 
 export default function AddProduct() {
+
     const [formData, setFormData] = useState({
         name: "",
         description: "",
-        price: ""
+        price: "",
+        category: ""
     });
 
     const [images, setImages] = useState([]);
+    const [previews, setPreviews] = useState([]);
+
     const [loading, setLoading] = useState(false);
     const [message, setMessage] = useState("");
     const [error, setError] = useState("");
@@ -28,15 +32,42 @@ export default function AddProduct() {
     const handleImages = (e) => {
         const selectedImages = Array.from(e.target.files);
 
-        if (selectedImages.length > 10) {
+        if (selectedImages.length + images.length > 10) {
             setError("Maximum 10 images allowed");
             e.target.value = "";
             return;
         }
 
+        const invalidImage = selectedImages.some(
+            (image) =>
+                !["image/jpeg", "image/png", "image/webp"].includes(image.type)
+        );
+
+        if (invalidImage) {
+            setError("Only JPG, PNG and WEBP images are allowed");
+            e.target.value = "";
+            return;
+        }
+
         setError("");
-        setImages(selectedImages);
+        setImages((prev) => [...prev, ...selectedImages]);
+
+        // Allow selecting the same file again
+        e.target.value = "";
     };
+
+    // Create image previews
+    useEffect(() => {
+        const urls = images.map((image) =>
+            URL.createObjectURL(image)
+        );
+
+        setPreviews(urls);
+
+        return () => {
+            urls.forEach((url) => URL.revokeObjectURL(url));
+        };
+    }, [images]);
 
     // Remove selected image
     const removeImage = (index) => {
@@ -57,30 +88,37 @@ export default function AddProduct() {
             return;
         }
 
+        if (images.length > 10) {
+            setError("Maximum 10 images allowed");
+            return;
+        }
+
         try {
             setLoading(true);
 
             const data = new FormData();
 
-            data.append("name", formData.name);
-            data.append("description", formData.description);
+            data.append("name", formData.name.trim());
+            data.append("description", formData.description.trim());
             data.append("price", formData.price);
+            data.append("category", formData.category);
 
             images.forEach((image) => {
                 data.append("images", image);
             });
 
-            const response = await API.post(
-                "/products/add",
-                data
+            const response = await API.post("/products/add", data);
+
+            setMessage(
+                response.data.message || "Product added successfully!"
             );
 
-            setMessage(response.data.message);
-
+            // Reset form
             setFormData({
                 name: "",
                 description: "",
-                price: ""
+                price: "",
+                category: ""
             });
 
             setImages([]);
@@ -160,6 +198,41 @@ export default function AddProduct() {
                         />
                     </div>
 
+                    {/* Category */}
+                    <div>
+                        <label className="block font-medium mb-2">
+                            Category
+                        </label>
+
+                        <select
+                            name="category"
+                            value={formData.category}
+                            onChange={handleChange}
+                            className="w-full border rounded-lg p-3 outline-none focus:ring-2 focus:ring-green-500"
+                            required
+                        >
+                            <option value="">
+                                Select Category
+                            </option>
+
+                            <option value="Fruits">
+                                Fruits
+                            </option>
+
+                            <option value="Vegetables">
+                                Vegetables
+                            </option>
+
+                            <option value="Grains">
+                                Grains
+                            </option>
+
+                            <option value="Pulses">
+                                Pulses
+                            </option>
+                        </select>
+                    </div>
+
                     {/* Images */}
                     <div>
                         <label className="block font-medium mb-2">
@@ -177,31 +250,34 @@ export default function AddProduct() {
                         <p className="text-sm text-gray-500 mt-1">
                             JPG, PNG, WEBP. Maximum 10 images.
                         </p>
+
+                        <p className="text-sm text-green-700 mt-1">
+                            Selected Images: {images.length}/10
+                        </p>
                     </div>
 
                     {/* Image Preview */}
-                    {images.length > 0 && (
+                    {previews.length > 0 && (
                         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
 
-                            {images.map((image, index) => (
+                            {previews.map((url, index) => (
                                 <div
-                                    key={`${image.name}-${index}`}
+                                    key={url}
                                     className="relative"
                                 >
                                     <img
-                                        src={URL.createObjectURL(image)}
-                                        alt={image.name}
+                                        src={url}
+                                        alt={`Product preview ${index + 1}`}
                                         className="w-full h-28 object-cover rounded-lg"
                                     />
 
                                     <button
                                         type="button"
                                         onClick={() => removeImage(index)}
-                                        className="absolute top-1 right-1 bg-red-500 text-white rounded-full w-7 h-7"
+                                        className="absolute top-1 right-1 bg-red-500 text-white rounded-full w-7 h-7 hover:bg-red-600"
                                     >
                                         ×
                                     </button>
-
                                 </div>
                             ))}
 

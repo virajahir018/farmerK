@@ -19,7 +19,7 @@ export default function EditProduct() {
         name: "",
         description: "",
         price: "",
-        categary: ""
+        category: ""
     });
 
     const [loading, setLoading] = useState(false);
@@ -30,7 +30,7 @@ export default function EditProduct() {
                 name: product.name || "",
                 description: product.description || "",
                 price: product.price ?? "",
-                categary: product.categary || ""
+                category: product.category || ""
             });
         }
     }, [product]);
@@ -170,8 +170,8 @@ export default function EditProduct() {
                                 Category
                             </label>
                             <select
-                                name="categary"
-                                value={formData.categary}
+                                name="category"
+                                value={formData.category}
                                 onChange={handleChange}
                                 required
                                 className="w-full px-4 py-3 border border-gray-300 rounded-xl outline-none bg-white focus:ring-2 focus:ring-green-500 focus:border-green-500 transition"

@@ -1,11 +1,11 @@
 import React, { useEffect, useState } from "react";
 
 import { useDispatch, useSelector } from "react-redux";
-import { fetchProducts, setMaxPrice, setPage } from "../../redux/ProductSlice";
+import { fetchProducts, setCategory, setMaxPrice, setPage } from "../../redux/ProductSlice";
 import { useNavigate } from "react-router-dom";
 
 export default function Products() {
-    const [price, setPrice] = useState(0);
+    // const [price, setPrice] = useState(0);
     // const [category, setCategory] = useState("");
 
     const dispatch = useDispatch();
@@ -16,6 +16,7 @@ export default function Products() {
         page,
         searchName,
         maxPrice,
+        category,
         totalPages,
         totalProduct,
         loading,
@@ -28,7 +29,7 @@ export default function Products() {
         // console.log("Search:", searchName);
 
         const request = dispatch(
-            fetchProducts({ page, searchName, maxPrice })
+            fetchProducts({ page, searchName, maxPrice, category })
         );
 
         // request.unwrap()
@@ -39,7 +40,7 @@ export default function Products() {
             request.abort();
         };
 
-    }, [dispatch, page, searchName, maxPrice]);
+    }, [dispatch, page, searchName, maxPrice, category]);
 
 
     const handleNext = () => {
@@ -58,16 +59,20 @@ export default function Products() {
 
     };
 
-    // const categories = ["Fruits", "Vegetables", "Grains"];
+    const categories = ["Fruits", "Vegetables", "Grains", "Pulses", "Spices"];
 
     const handlePrice = (value) => {
-        let newPrice = maxPrice === value ? "" : value;
+        dispatch(setMaxPrice(value));
+    };
 
-        dispatch(setMaxPrice(newPrice));
+    const handleCategory = (item) => {
+        dispatch(setCategory(item));
     };
 
     // console.log("MaxPrice : ", maxPrice)
     // console.log("Page : ", page)
+
+    // console.log("category : ", category)
 
     return (
         <div className="px-4 py-8">
@@ -118,7 +123,7 @@ export default function Products() {
                     <hr className="border-gray-200 mb-6" />
 
                     {/* Category Filter */}
-                    {/* <div className="mb-8">
+                    <div className="mb-8">
                         <h1 className="text-xl font-bold text-gray-800 mb-5">
                             Categories
                         </h1>
@@ -142,12 +147,13 @@ export default function Products() {
                                 </label>
                             ))}
                         </div>
-                    </div> */}
+                    </div>
 
                     {/* Clear Button */}
                     <button
                         onClick={() => {
                             handlePrice(500)
+                            // setCategory("")
                         }}
                         className="w-full py-3 bg-green-700 text-white font-semibold rounded-xl hover:bg-green-800 active:scale-95 transition duration-200 shadow-md"
                     >

@@ -1,13 +1,14 @@
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
 import { API } from "../util/api/userApi";
 
-export const fetchProducts = createAsyncThunk("products/fetchProducts", async ({ page = 1, searchName = "", maxPrice } = {}, thunkAPI) => {
+export const fetchProducts = createAsyncThunk("products/fetchProducts", async ({ page = 1, searchName = "", maxPrice, category } = {}, thunkAPI) => {
     try {
         const response = await API.get("/products/all", {
             params: {
                 page,
                 name: searchName,
-                maxPrice
+                maxPrice,
+                category
             },
             signal: thunkAPI.signal
         })
@@ -52,6 +53,7 @@ const initialState = {
     totalPages: 0,
     searchName: null,
     maxPrice: 500,
+    category: null,
 
     currentRequestId: null,
 
@@ -74,6 +76,10 @@ const productSlice = createSlice({
         },
         setMaxPrice: (state, action) => {
             state.maxPrice = action.payload
+            state.page = 1
+        },
+        setCategory: (state, action) => {
+            state.category = state.category === action.payload ? "" : action.payload
             state.page = 1
         }
     },
@@ -136,6 +142,6 @@ const productSlice = createSlice({
     }
 });
 
-export const { setPage, setSearchName, setMaxPrice } = productSlice.actions;
+export const { setPage, setSearchName, setMaxPrice, setCategory } = productSlice.actions;
 
 export default productSlice.reducer;

@@ -37,14 +37,15 @@ productsRouters.post("/add", Auth, Farmer, upload.array("images", 10), async (re
     const uploadedPublicIds = [];
 
     try {
-        const { name, description, price } = req.body;
+        const { name, description, price, category } = req.body;
 
         // 1. Required fields validation
         if (
             !name?.trim() ||
             !description?.trim() ||
             price === undefined ||
-            price === ""
+            price === "",
+            category === ""
         ) {
             return res.status(400).json({
                 message: "Name, description and price are required"
@@ -102,6 +103,7 @@ productsRouters.post("/add", Auth, Farmer, upload.array("images", 10), async (re
             user: req.session.userId,
             name: name.trim(),
             description: description.trim(),
+            category: category.trim(),
             price: productPrice,
             images: uploadedImages
         });
@@ -134,7 +136,7 @@ productsRouters.post("/add", Auth, Farmer, upload.array("images", 10), async (re
 productsRouters.get("/all", async (req, res) => {
     try {
 
-        const { page, name, maxPrice } = req.query;
+        const { page, name, maxPrice, category } = req.query;
 
 
         const Fpage = Math.max(1, parseInt(page, 10) || 1);
@@ -151,6 +153,13 @@ productsRouters.get("/all", async (req, res) => {
             };
         }
 
+        if (category) {
+            search.category = {
+                $regex: category,
+                $options: "i"
+            };
+        }
+
         if (maxPrice) {
             search.price = {
                 $gte: 0,
@@ -158,7 +167,7 @@ productsRouters.get("/all", async (req, res) => {
             };
         }
 
-        console.log(search);
+        // console.log(search);
 
         const products = await Products.aggregate([
             { $match: search },
@@ -166,6 +175,9 @@ productsRouters.get("/all", async (req, res) => {
             { $skip: skip },
             { $limit: limit }
         ]);
+
+        // console.log(products)
+
 
         const totalProduct = await Products.countDocuments(search);
 
@@ -206,7 +218,7 @@ productsRouters.get("/my-products", Auth, Farmer, async (req, res) => {
 
 productsRouters.put("/edit/:id", Auth, Farmer, async (req, res) => {
     try {
-        const { name, description, price, categary } = req.body;
+        const { name, description, price, category } = req.body;
         const productId = req.params.id;
 
         const product = await Products.findOne({
@@ -223,7 +235,7 @@ productsRouters.put("/edit/:id", Auth, Farmer, async (req, res) => {
         if (name !== undefined) product.name = name;
         if (description !== undefined) product.description = description;
         if (price !== undefined) product.price = Number(price);
-        if (categary !== undefined) product.categary = categary;
+        if (category !== undefined) product.category = category;
 
         await product.save();
 

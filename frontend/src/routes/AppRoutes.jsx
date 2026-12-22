@@ -6,7 +6,6 @@ import Profile from '../component/userComponents/Profile'
 import UpdateUser from '../component/userComponents/UpdateUser'
 import VerifyUser from '../component/userComponents/VerifyUser'
 import RegisterUSer from '../component/userComponents/RegisterUSer'
-import AddProduct from '../component/userComponents/AddProduct'
 import ProductDetails from '../component/productComponents/ProductDetails'
 import Cart from '../component/productComponents/Cart'
 import Checkout from '../component/productComponents/Checkout'
@@ -22,6 +21,7 @@ import ManageOrders from '../component/adminComponents/ManageOrders'
 import ProtectedRoutes from './ProtectedRoute'
 import MyProducts from '../component/productComponents/MyProducts'
 import EditProduct from '../component/productComponents/EditProduct'
+import AddProduct from '../component/productComponents/AddProduct'
 
 export default function AppRoutes() {
     return (
