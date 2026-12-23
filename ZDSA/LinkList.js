@@ -70,4 +70,47 @@ function removeNthFromEnd(n) {
 
     return prev;
 };
-console.log(removeNthFromEnd(2));
+// console.log(removeNthFromEnd(2));
+
+function AddNthElement(node) {
+    let cur = head;
+    let i = 1;
+
+    while (node > i) {
+        cur.next;
+        i++;
+    }
+    let n = new Node(10);
+    n.next = cur.next;
+    cur.next = n;
+
+    return head;
+}
+// console.log(AddNthElement(2))
+
+var reverseList = function () {
+    let cur = head;
+    let prev = null;
+
+    while (cur !== null) {
+        let forward = cur.next;
+        cur.next = prev;
+        prev = cur;
+        cur = forward;
+    }
+    return prev;
+};
+// console.log(reverseList())
+
+let arr2 = [1, 3, 4, 5, 7, 9, 11];
+let arr3 = [2, 6, 8, 13];
+let merge = [];
+let w1 = 0;
+let w2 = 0;
+
+while (w1 < arr2.length && w2 < arr3.length) {
+
+    if (arr2[w1] ) {
+
+    }
+}
