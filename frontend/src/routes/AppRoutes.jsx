@@ -22,11 +22,24 @@ import ProtectedRoutes from './ProtectedRoute'
 import MyProducts from '../component/productComponents/MyProducts'
 import EditProduct from '../component/productComponents/EditProduct'
 import AddProduct from '../component/productComponents/AddProduct'
+import { useSelector } from 'react-redux'
 
 export default function AppRoutes() {
+    const { user } = useSelector((state) => state.auth);
     return (
         <Routes>
-            <Route path='/' element={<Home />} />
+
+            <Route path="/" element={
+                user?.role === "admin"
+                    ? <AdminLayout />
+                    : <Home />
+            }
+            >
+                {user?.role === "admin" && (
+                    <Route index element={<AdminDashboard />} />
+                )}
+            </Route>
+
             <Route path='/login' element={<Login />} />
             <Route path='/profile' element={<Profile />} />
             <Route path='/update-User' element={<UpdateUser />} />

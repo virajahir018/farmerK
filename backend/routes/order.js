@@ -3,6 +3,7 @@ const Cart = require("../models/Cart");
 const Products = require("../models/Products");
 const Order = require("../models/Order");
 const Auth = require("../middleware/Auth");
+const Farmer = require("../middleware/Farmer");
 const { default: mongoose } = require("mongoose");
 
 const orderRouter = express.Router();
@@ -76,7 +77,7 @@ orderRouter.get("/all", Auth, async (req, res) => {
             user: req.user
         }).sort({ createdAt: -1 });
 
-        console.log("Orders:", orders);
+        // console.log("Orders:", orders);
 
         return res.status(200).json({
             message: "Orders fetched successfully",
@@ -92,7 +93,7 @@ orderRouter.get("/all", Auth, async (req, res) => {
     }
 });
 
-orderRouter.get("/farmer/all", Auth, async (req, res) => {
+orderRouter.get("/farmer/all", Auth, Farmer, async (req, res) => {
     try {
         const farmerId = new mongoose.Types.ObjectId(req.user);
 
@@ -120,6 +121,8 @@ orderRouter.get("/farmer/all", Auth, async (req, res) => {
                 $group: {
                     _id: "$_id",
 
+                    user: { $first: "$user" },
+
                     items: {
                         $push: {
                             product: "$productData",
@@ -131,27 +134,35 @@ orderRouter.get("/farmer/all", Auth, async (req, res) => {
                     farmerTotal: {
                         $sum: {
                             $multiply: [
-                                "$productData.price",
+                                "$items.price",
                                 "$items.quantity"
                             ]
                         }
                     },
 
-                    orderStatus: {
-                        $first: "$orderStatus"
-                    },
-
-                    paymentMethod: {
-                        $first: "$paymentMethod"
-                    },
-
-                    deliveryAddress: {
-                        $first: "$deliveryAddress"
-                    },
-
-                    createdAt: {
-                        $first: "$createdAt"
-                    }
+                    orderStatus: { $first: "$orderStatus" },
+                    paymentMethod: { $first: "$paymentMethod" },
+                    paymentStatus: { $first: "$paymentStatus" },
+                    deliveryAddress: { $first: "$deliveryAddress" },
+                    createdAt: { $first: "$createdAt" }
+                }
+            },
+            {
+                $lookup: {
+                    from: "users",
+                    localField: "user",
+                    foreignField: "_id",
+                    as: "customer"
+                }
+            },
+            {
+                $unwind: "$customer"
+            },
+            {
+                $project: {
+                    user: 0,
+                    "customer.password": 0,
+                    "customer.__v": 0
                 }
             },
             {

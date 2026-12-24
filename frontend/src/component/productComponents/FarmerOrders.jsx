@@ -1,7 +1,7 @@
 
 import React, { useEffect, useState } from "react";
 import { API } from "../../util/api/userApi";
-import { FaBoxOpen, FaShoppingBag } from "react-icons/fa";
+import { FaBoxOpen, FaShoppingBag, FaTimes } from "react-icons/fa";
 
 const formatPrice = (price) =>
     Number(price || 0).toLocaleString("en-IN");
@@ -25,6 +25,7 @@ export default function FarmerOrders() {
     const [orders, setOrders] = useState([]);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
+    const [selectedOrder, setSelectedOrder] = useState(null);
 
     useEffect(() => {
         const fetchOrders = async () => {
@@ -72,15 +73,18 @@ export default function FarmerOrders() {
         <div className="min-h-screen bg-gray-50 p-4 sm:p-6">
             <div className="max-w-5xl mx-auto">
 
+                {/* Heading */}
                 <div className="mb-8">
                     <h1 className="text-2xl sm:text-3xl font-bold text-gray-800">
                         Orders for My Products
                     </h1>
+
                     <p className="text-gray-500 mt-2">
                         Manage orders containing your products.
                     </p>
                 </div>
 
+                {/* Orders */}
                 {orders.length === 0 ? (
                     <div className="bg-white p-10 rounded-2xl text-center shadow-sm">
                         <FaShoppingBag className="text-5xl text-gray-300 mx-auto mb-4" />
@@ -101,6 +105,7 @@ export default function FarmerOrders() {
                                 key={order._id}
                                 className="bg-white rounded-2xl shadow-sm border border-gray-100 p-5 sm:p-6"
                             >
+
                                 {/* Order Header */}
                                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-gray-100 pb-4">
 
@@ -139,6 +144,7 @@ export default function FarmerOrders() {
 
                                 {/* Products */}
                                 <div className="py-5 space-y-5">
+
                                     {order.items?.map((item, index) => {
                                         const product = item.product;
 
@@ -148,6 +154,10 @@ export default function FarmerOrders() {
                                             product.images?.[0]?.image ||
                                             product.images?.[0] ||
                                             "";
+
+                                        const subtotal =
+                                            Number(product.price || 0) *
+                                            Number(item.quantity || 0);
 
                                         return (
                                             <div
@@ -168,7 +178,7 @@ export default function FarmerOrders() {
 
                                                 <div className="flex-1 min-w-0">
                                                     <h3 className="font-semibold text-gray-800 truncate">
-                                                        {product.name}
+                                                        {product.name || "Unknown Product"}
                                                     </h3>
 
                                                     <p className="text-sm text-gray-500 mt-1">
@@ -177,14 +187,12 @@ export default function FarmerOrders() {
                                                 </div>
 
                                                 <p className="font-bold text-gray-800 whitespace-nowrap">
-                                                    ₹{formatPrice(
-                                                        Number(product.price || 0) *
-                                                        Number(item.quantity || 0)
-                                                    )}
+                                                    ₹{formatPrice(subtotal)}
                                                 </p>
                                             </div>
                                         );
                                     })}
+
                                 </div>
 
                                 {/* Footer */}
@@ -210,11 +218,160 @@ export default function FarmerOrders() {
                                         </p>
                                     </div>
                                 </div>
+
+                                {/* View Details Button */}
+                                <div className="mt-5 flex justify-end">
+                                    <button
+                                        onClick={() => setSelectedOrder(order)}
+                                        className="bg-green-600 hover:bg-green-700 text-white px-5 py-2 rounded-lg font-medium transition"
+                                    >
+                                        View Details
+                                    </button>
+                                </div>
+
                             </div>
                         ))}
 
                     </div>
                 )}
+
+                {/* Order Details Modal */}
+                {selectedOrder && (
+                    <div className="fixed inset-0 z-50 bg-black/50 flex items-center justify-center p-4">
+
+                        <div className="bg-white w-full max-w-2xl max-h-[90vh] overflow-y-auto rounded-2xl shadow-xl">
+
+                            {/* Modal Header */}
+                            <div className="flex justify-between items-center p-5 border-b">
+                                <h2 className="text-xl font-bold text-gray-800">
+                                    Order Details
+                                </h2>
+
+                                <button
+                                    onClick={() => setSelectedOrder(null)}
+                                    className="text-gray-500 hover:text-red-600 text-xl"
+                                    aria-label="Close"
+                                >
+                                    <FaTimes />
+                                </button>
+                            </div>
+
+                            <div className="p-5 space-y-6">
+
+                                {/* Customer Details */}
+                                <div>
+                                    <h3 className="text-lg font-semibold text-gray-800 mb-3">
+                                        Customer Details
+                                    </h3>
+
+                                    <div className="bg-gray-50 p-4 rounded-xl space-y-2">
+                                        <p>
+                                            <span className="font-medium">Name:</span>{" "}
+                                            {selectedOrder.customer?.name || "N/A"}
+                                        </p>
+
+                                        <p>
+                                            <span className="font-medium">Email:</span>{" "}
+                                            {selectedOrder.customer?.email || "N/A"}
+                                        </p>
+
+                                        <p>
+                                            <span className="font-medium">Contact:</span>{" "}
+                                            {selectedOrder.customer?.contact || "N/A"}
+                                        </p>
+                                    </div>
+                                </div>
+
+                                {/* Delivery Address */}
+                                <div>
+                                    <h3 className="text-lg font-semibold text-gray-800 mb-3">
+                                        Delivery Address
+                                    </h3>
+
+                                    <div className="bg-gray-50 p-4 rounded-xl space-y-2">
+                                        <p>
+                                            <span className="font-medium">City:</span>{" "}
+                                            {selectedOrder.deliveryAddress?.city || "N/A"}
+                                        </p>
+
+                                        <p>
+                                            <span className="font-medium">State:</span>{" "}
+                                            {selectedOrder.deliveryAddress?.state || "N/A"}
+                                        </p>
+
+                                        <p>
+                                            <span className="font-medium">Country:</span>{" "}
+                                            {selectedOrder.deliveryAddress?.country || "N/A"}
+                                        </p>
+
+                                        <p>
+                                            <span className="font-medium">Pin Code:</span>{" "}
+                                            {selectedOrder.deliveryAddress?.pinCode || "N/A"}
+                                        </p>
+                                    </div>
+                                </div>
+
+                                {/* Order Products */}
+                                <div>
+                                    <h3 className="text-lg font-semibold text-gray-800 mb-3">
+                                        Order Products
+                                    </h3>
+
+                                    <div className="space-y-3">
+                                        {selectedOrder.items?.map((item, index) => (
+                                            <div
+                                                key={item.product?._id || index}
+                                                className="bg-gray-50 p-4 rounded-xl flex justify-between gap-3"
+                                            >
+                                                <div>
+                                                    <p className="font-semibold text-gray-800">
+                                                        {item.product?.name || "Product unavailable"}
+                                                    </p>
+
+                                                    <p className="text-sm text-gray-500 mt-1">
+                                                        Quantity: {item.quantity}
+                                                    </p>
+                                                </div>
+
+                                                <p className="font-semibold text-gray-800 whitespace-nowrap">
+                                                    ₹{formatPrice(
+                                                        item.subtotal ??
+                                                        (Number(item.product?.price || 0) *
+                                                        Number(item.quantity || 0))
+                                                    )}
+                                                </p>
+                                            </div>
+                                        ))}
+                                    </div>
+                                </div>
+
+                                {/* Total */}
+                                <div className="border-t pt-4 flex justify-between items-center">
+                                    <p className="font-semibold text-gray-700">
+                                        Your Products Total
+                                    </p>
+
+                                    <p className="text-xl font-bold text-green-700">
+                                        ₹{formatPrice(selectedOrder.farmerTotal)}
+                                    </p>
+                                </div>
+
+                            </div>
+
+                            {/* Modal Footer */}
+                            <div className="p-5 border-t flex justify-end">
+                                <button
+                                    onClick={() => setSelectedOrder(null)}
+                                    className="bg-gray-800 hover:bg-gray-900 text-white px-6 py-2 rounded-lg"
+                                >
+                                    Close
+                                </button>
+                            </div>
+
+                        </div>
+                    </div>
+                )}
+
             </div>
         </div>
     );

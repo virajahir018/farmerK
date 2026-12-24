@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import { FaShoppingCart, FaUserAlt, FaSearch } from "react-icons/fa";
 import { useDispatch, useSelector } from "react-redux";
 import { setSearchName } from "../redux/ProductSlice";
+import AdminLayout from "./adminComponents/AdminLayout";
 
 export default function Navbar() {
 
@@ -31,6 +32,10 @@ export default function Navbar() {
   }, []);
 
   return (
+    // <div>
+    //   {user?.role === "admin" ? (
+    //     <AdminLayout />
+    //   ) : (
     <nav className="navbar w-full bg-green-900">
       <div className="max-w-7xl mx-auto px-4 py-3 flex items-center justify-between">
 
@@ -54,21 +59,15 @@ export default function Navbar() {
 
         <ul className="flex items-center gap-6 text-white">
 
-          {/* Admin Panel */}
-          {user?.role === "admin" && (
+          {/* Cart */}
+
+          {user?.role !== "admin" && (
             <li>
-              <Link to="/admin/dashboard">
-                Admin Panel
+              <Link to="/cart">
+                <FaShoppingCart className="text-xl" />
               </Link>
             </li>
           )}
-
-          {/* Cart */}
-          <li>
-            <Link to="/cart">
-              <FaShoppingCart className="text-xl" />
-            </Link>
-          </li>
 
           {/* Profile / Login */}
           <li>
@@ -80,5 +79,9 @@ export default function Navbar() {
         </ul>
       </div>
     </nav>
+    // )}
+
+    // </div>
+
   );
 }

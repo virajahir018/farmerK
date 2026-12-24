@@ -425,3 +425,36 @@ function ContinuousSubarraySum(nums, k) {
 // console.log(ContinuousSubarraySum([23, 2, 6, 4, 7], 13));
 // console.log(ContinuousSubarraySum([7, 2, 4, 6, 6], 7));
 // console.log(ContinuousSubarraySum([1, 3, 6, 0, 9, 6, 9], 7));
+
+function SortArrMerge() {
+    let arr2 = [1, 3, 4, 5, 7, 9, 11];
+    let arr3 = [2,4, 6, 8, 13];
+    let merge = [];
+    let w1 = 0;
+    let w2 = 0;
+
+    while (w1 < arr2.length && w2 < arr3.length) {
+
+        if (arr2[w1] < arr3[w2] && arr2[w1] + 1 === arr3[w2]) {
+            merge.push(arr2[w1], arr3[w2]);
+
+            w1++;
+            w2++;
+        } else {
+            merge.push(arr2[w1]);
+            w1++;
+        }
+    }
+
+    while (w1 < arr2.length) {
+        merge.push(arr2[w1]);
+        w1++;
+    }
+    while (w2 < arr3.length) {
+        merge.push(arr3[w2]);
+        w2++;
+    }
+    return merge
+
+}
+// console.log(SortArrMerge());

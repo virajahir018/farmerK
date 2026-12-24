@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { API } from "../../util/api/userApi";
+import { useNavigate } from "react-router-dom";
 
 export default function AdminDashboard() {
 
@@ -9,6 +10,8 @@ export default function AdminDashboard() {
         totalProducts: 0,
         totalOrders: 0
     });
+
+    const navigate = useNavigate();
 
     const [loading, setLoading] = useState(true);
 
@@ -30,24 +33,28 @@ export default function AdminDashboard() {
     const stats = [
         {
             title: "Total Users",
+            navLink: "/admin/users",
             value: data.totalUsers,
             icon: "👥",
             color: "bg-blue-100 text-blue-700"
         },
         {
             title: "Total Farmers",
+            navLink: "/admin/farmers",
             value: data.totalFarmers,
             icon: "🌾",
             color: "bg-green-100 text-green-700"
         },
         {
             title: "Total Products",
+            navLink: "/admin/products",
             value: data.totalProducts,
             icon: "📦",
             color: "bg-yellow-100 text-yellow-700"
         },
         {
             title: "Total Orders",
+            navLink: "/admin/orders",
             value: data.totalOrders,
             icon: "🛒",
             color: "bg-purple-100 text-purple-700"
@@ -74,6 +81,7 @@ export default function AdminDashboard() {
                 {stats.map((item, index) => (
                     <div
                         key={index}
+                        onClick={() => navigate(item.navLink)}
                         className="bg-white rounded-xl shadow-sm p-6 flex items-center justify-between"
                     >
                         <div>

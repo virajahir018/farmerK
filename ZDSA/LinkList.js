@@ -1,23 +1,23 @@
 class Node {
-    constructor(data) {
-        this.data = data;
+    constructor(val) {
+        this.val = val;
         this.next = null;
     }
 }
 
 // let arr = [8, 20, 6, 2, 19, 31, 5, 10];
 // let arr = [4, 5, 1, 9];
-let arr = [1, 2, 3, 4, 5];
+// let arr = [1, 2, 3, 4, 5];
 
-let head = new Node(arr[0]);
+let head = new Node(-1);
 let current = head;
 
-for (let i = 1; i < arr.length; i++) {
-    let n = new Node(arr[i]);
+// for (let i = 1; i < arr.length; i++) {
+//     let n = new Node(arr[i]);
 
-    current.next = n;
-    current = current.next
-}
+//     current.next = n;
+//     current = current.next
+// }
 
 function MiddleLinkedList() {
     let slow = head;
@@ -102,15 +102,58 @@ var reverseList = function () {
 };
 // console.log(reverseList())
 
-let arr2 = [1, 3, 4, 5, 7, 9, 11];
-let arr3 = [2, 6, 8, 13];
-let merge = [];
-let w1 = 0;
-let w2 = 0;
-
-while (w1 < arr2.length && w2 < arr3.length) {
-
-    if (arr2[w1] ) {
-
+class Node1 {
+    constructor(val) {
+        this.val = val;
+        this.next = null;
     }
 }
+
+function createList(arr) {
+    let head = new Node1(arr[0]);
+    let current = head;
+
+    for (let i = 1; i < arr.length; i++) {
+        current.next = new Node1(arr[i]);
+        current = current.next;
+    }
+
+    return head;
+}
+
+let head1 = createList([1, 1, 5]);
+let head2 = createList([3, 4, 5]);
+
+function TwoSortLinkList(head1, head2) {
+    let merge = head;
+
+    let f = head1
+    let s = head2
+
+    while (f !== null && s !== null) {
+
+        if (f.val <= s.val) {
+            merge.next = f
+            f = f.next;
+        } else {
+            merge.next = s;
+            s = s.next;
+        }
+        merge = merge.next
+    }
+
+    while (f !== null) {
+        merge.next = f
+        f = f.next;
+        merge = merge.next
+    }
+
+    while (s !== null) {
+        merge.next = s
+        s = s.next;
+        merge = merge.next
+    }
+
+    return head.next;
+}
+// console.log(TwoSortLinkList(head1, head2))
